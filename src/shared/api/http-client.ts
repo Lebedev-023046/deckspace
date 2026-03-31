@@ -1,0 +1,17 @@
+import axios, {
+	type AxiosResponse,
+	type AxiosRequestConfig as OriginalAxiosRequestConfig,
+} from "axios";
+
+export const httpClient = axios.create({
+	baseURL: "http://localhost:3000",
+	headers: {
+		"Content-Type": "application/json",
+	},
+});
+
+export type ApiResponse<T> = Promise<AxiosResponse<T>>;
+
+export type RequestConfig<Params = undefined> = Params extends undefined
+	? { config?: OriginalAxiosRequestConfig }
+	: { params: Params; config?: OriginalAxiosRequestConfig };
