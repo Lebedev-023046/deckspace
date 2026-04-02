@@ -1,13 +1,9 @@
-import { Header } from "@/widgets/Header/header";
-import { BrowserRouter } from "react-router-dom";
+import { RouterProvider } from "react-router-dom";
 import "./App.css";
+import { router } from "./app/routes/router";
 
 function App() {
-	return (
-		<BrowserRouter>
-			<Header />
-		</BrowserRouter>
-	);
+	return <RouterProvider router={router} />;
 }
 
 export default App;

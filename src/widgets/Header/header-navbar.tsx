@@ -1,11 +1,14 @@
-import { Link } from "react-router-dom";
+import type { Route } from "@/shared/routes";
+import { NavLink } from "react-router-dom";
 
-export function HeaderNavbar() {
+export function HeaderNavbar({ routes }: { routes: Route[] }) {
 	return (
 		<nav className="flex gap-4">
-			<Link to="/?heroes">Герои</Link>
-			<Link to="/?episodes">Эпизоды</Link>
-			<Link to="/?locations">Локации</Link>
+			{routes.map((route) => (
+				<NavLink key={route.path} to={route.path}>
+					{route.title}
+				</NavLink>
+			))}
 		</nav>
 	);
 }
