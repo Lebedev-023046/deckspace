@@ -551,7 +551,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["UploadController_uploadDeckCover"];
+        /** Upload deck cover image */
+        post: operations["uploadDeckCover"];
         delete?: never;
         options?: never;
         head?: never;
@@ -585,12 +586,42 @@ export interface components {
              */
             age: number;
         };
+        AuthUserDto: {
+            /**
+             * @description Unique user identifier
+             * @example user-id
+             */
+            id: string;
+            /**
+             * @description Display name of the user
+             * @example John Doe
+             */
+            name: string;
+            /**
+             * @description Age of the user in full years
+             * @example 25
+             */
+            age: number;
+            /**
+             * @description User email address
+             * @example user@example.com
+             */
+            email: string;
+            /**
+             * @description User role
+             * @example USER
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN";
+        };
         AuthResponseDto: {
             /**
              * @description Access token for authenticated user
              * @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
              */
-            access_token: string;
+            token: string;
+            /** @description Authenticated user profile */
+            user: components["schemas"]["AuthUserDto"];
         };
         SignInDto: {
             /**
@@ -757,9 +788,53 @@ export interface components {
              */
             cards?: string[];
         };
-        ReviewCardDto: Record<string, never>;
-        CreateTagDto: Record<string, never>;
-        UpdateTagDto: Record<string, never>;
+        ReviewCardDto: {
+            /**
+             * @description Marks an INFO card as viewed
+             * @example true
+             */
+            viewed?: boolean;
+            /**
+             * @description Selected option id for SINGLE_CHOICE cards
+             * @example option_123
+             */
+            answer?: string;
+            /**
+             * @description Selected option ids for MULTI_CHOICE cards
+             * @example [
+             *       "option_1",
+             *       "option_2"
+             *     ]
+             */
+            answers?: string[];
+        };
+        AddFavoriteDeckDto: {
+            /** @example deck-id */
+            deckId: string;
+        };
+        CreateTagDto: {
+            /** @example React */
+            name: string;
+        };
+        UpdateTagDto: {
+            /** @example React Advanced */
+            name: string;
+        };
+        UserProfileDto: {
+            /** @example user-id */
+            id: string;
+            /** @example John Doe */
+            name: string;
+            /** @example 25 */
+            age: number;
+            /** @example user@example.com */
+            email: string;
+            /**
+             * @example USER
+             * @enum {string}
+             */
+            role: "USER" | "ADMIN";
+        };
     };
     responses: never;
     parameters: never;
@@ -910,6 +985,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Paginated list of cards */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -943,8 +1019,8 @@ export interface operations {
     getAllCardsByDeck: {
         parameters: {
             query?: {
-                limit?: number;
                 page?: number;
+                limit?: number;
             };
             header?: never;
             path: {
@@ -968,7 +1044,7 @@ export interface operations {
             query: {
                 deckId: string;
                 question: string;
-                excludeId: string;
+                excludeId?: string;
             };
             header?: never;
             path?: never;
@@ -976,6 +1052,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Card question validation result */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1061,7 +1138,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Card created successfully */
+            /** @description Cards created successfully */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -1083,6 +1160,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Bulk delete result */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1168,7 +1246,7 @@ export interface operations {
         parameters: {
             query: {
                 title: string;
-                excludeId: string;
+                excludeId?: string;
             };
             header?: never;
             path?: never;
@@ -1176,6 +1254,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Deck title validation result */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1316,6 +1395,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Bulk visibility update result */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1337,6 +1417,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Bulk delete result */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1347,8 +1428,8 @@ export interface operations {
     };
     getDeckProgress: {
         parameters: {
-            query: {
-                filter: string;
+            query?: {
+                filter?: "all" | "learned" | "inProgress" | "notStarted";
             };
             header?: never;
             path: {
@@ -1433,12 +1514,14 @@ export interface operations {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                deckId: string;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddFavoriteDeckDto"];
+            };
+        };
         responses: {
             /** @description Deck favorited */
             201: {
@@ -1489,10 +1572,10 @@ export interface operations {
     };
     getAllDeckTags: {
         parameters: {
-            query: {
-                page: number;
-                limit: number;
-                search: string;
+            query?: {
+                page?: number;
+                limit?: number;
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -1562,6 +1645,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
+            /** @description Tag deleted */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1585,6 +1669,7 @@ export interface operations {
             };
         };
         responses: {
+            /** @description Tag updated */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1648,6 +1733,15 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
+                content: {
+                    "application/json": components["schemas"]["UserProfileDto"];
+                };
+            };
+            /** @description User not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
                 content?: never;
             };
         };
@@ -1667,24 +1761,46 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
+                content: {
+                    "application/json": components["schemas"]["UserProfileDto"];
+                };
+            };
+            /** @description User not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
                 content?: never;
             };
         };
     };
-    UploadController_uploadDeckCover: {
+    uploadDeckCover: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
         responses: {
+            /** @description Uploaded file URL */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": {
+                        /** @example /uploads/deck-covers/example.png */
+                        url?: string;
+                    };
+                };
             };
         };
     };

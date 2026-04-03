@@ -5,6 +5,6 @@ import type { AuthDTO } from "./auth-response.types";
 export interface AuthRepository {
 	register(requestConfig: RequestConfig<RegisterPayload>): ApiResponse<AuthDTO>;
 	login(requestConfig: RequestConfig<LoginPayload>): ApiResponse<AuthDTO>;
-	refresh(requestConfig?: RequestConfig): ApiResponse<string>;
+	refresh(requestConfig?: RequestConfig): ApiResponse<AuthDTO>;
 	logout(): Promise<void>;
 }

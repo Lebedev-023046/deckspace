@@ -1,3 +1,4 @@
+import { SessionStoreProvider } from "@/core/auth/session/session.provider";
 import { ErrorBoundary } from "react-error-boundary";
 import { createBrowserRouter, Outlet } from "react-router-dom";
 import { authRoutes } from "./auth.routes";
@@ -7,7 +8,9 @@ export const router = createBrowserRouter([
 	{
 		element: (
 			<ErrorBoundary fallback={<div>Что-то пошло не так</div>}>
-				<Outlet />
+				<SessionStoreProvider>
+					<Outlet />
+				</SessionStoreProvider>
 			</ErrorBoundary>
 		),
 		children: [...authRoutes, ...publicRoutes],

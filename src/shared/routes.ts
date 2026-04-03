@@ -3,11 +3,11 @@ export const ROUTES = {
 		title: "My Desks",
 		path: "/",
 	},
-	EXPLORE: {
+	EXPLORE_DECKS: {
 		title: "Explore",
 		path: "/explore",
 	},
-	FAVORITES: {
+	FAVORITE_DECKS: {
 		title: "Favorites",
 		path: "/favorites",
 	},
@@ -27,11 +27,14 @@ export const ROUTES = {
 
 export const NAV_ROUTES = [
 	ROUTES.MY_DESKS,
-	ROUTES.EXPLORE,
-	ROUTES.FAVORITES,
+	ROUTES.EXPLORE_DECKS,
+	ROUTES.FAVORITE_DECKS,
 ] as const;
+
+export const UNAUTH_NAV_ROUTES = [ROUTES.EXPLORE_DECKS] as const;
 
 export const getRoutes = () => Object.values(ROUTES);
 export const getNavRoutes = () => Object.values(NAV_ROUTES);
+export const getUnauthNavRoutes = () => Object.values(UNAUTH_NAV_ROUTES);
 
 export type Route = (typeof ROUTES)[keyof typeof ROUTES];

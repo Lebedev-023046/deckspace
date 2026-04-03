@@ -11,26 +11,29 @@ export class AuthApi implements AuthRepository {
 	register(
 		requestConfig: RequestConfig<RegisterPayload>,
 	): ApiResponse<AuthDTO> {
-		return httpClient.post(
-			"/auth/signup",
-			requestConfig.params,
-			requestConfig.config,
-		);
+		return httpClient.post("/auth/signup", requestConfig.params, {
+			withCredentials: true,
+			...requestConfig.config,
+		});
 	}
 
 	login(requestConfig: RequestConfig<LoginPayload>): ApiResponse<AuthDTO> {
-		return httpClient.post(
-			"/auth/signin",
-			requestConfig.params,
-			requestConfig.config,
-		);
+		return httpClient.post("/auth/signin", requestConfig.params, {
+			withCredentials: true,
+			...requestConfig.config,
+		});
 	}
 
-	refresh(requestConfig?: RequestConfig): ApiResponse<string> {
-		return httpClient.post("/auth/refresh", undefined, requestConfig?.config);
+	refresh(requestConfig?: RequestConfig): ApiResponse<AuthDTO> {
+		return httpClient.post("/auth/refresh", undefined, {
+			withCredentials: true,
+			...requestConfig?.config,
+		});
 	}
 
 	logout(): Promise<void> {
 		return httpClient.post("/auth/logout", undefined, undefined);
 	}
 }
+
+export const authApi = new AuthApi();
