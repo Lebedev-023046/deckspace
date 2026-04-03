@@ -1,6 +1,6 @@
 import { ROUTES } from "@/shared/routes";
 import { Button } from "@/shared/ui/button";
-import { SearchBar } from "@/shared/ui/search-bar";
+import { SearchBar } from "@/shared/ui/components/search-bar";
 import { Show } from "@/shared/ui/show";
 import { reatomComponent } from "@reatom/react";
 import { Link } from "react-router-dom";

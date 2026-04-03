@@ -32,7 +32,9 @@ export class AuthApi implements AuthRepository {
 	}
 
 	logout(): Promise<void> {
-		return httpClient.post("/auth/logout", undefined, undefined);
+		return httpClient.post("/auth/logout", undefined, {
+			withCredentials: true,
+		});
 	}
 }
 
