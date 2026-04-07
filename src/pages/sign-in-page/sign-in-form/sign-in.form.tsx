@@ -4,7 +4,7 @@ import type {
 } from "@/core/auth/schemas/auth.schema";
 import { AuthLink } from "@/core/auth/ui/auth-link";
 import { ROUTES } from "@/shared/routes";
-import { Button } from "@/shared/ui/button";
+import { Button } from "@/shared/ui/base-components/button";
 import { Form } from "@/shared/ui/form/form";
 import { InputField } from "@/shared/ui/form/input-field";
 import type { FormReturn } from "@/shared/ui/form/types";

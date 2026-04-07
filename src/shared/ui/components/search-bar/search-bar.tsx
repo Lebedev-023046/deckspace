@@ -1,8 +1,8 @@
 import { reatomComponent } from "@reatom/react";
 import { Search } from "lucide-react";
 import { cn } from "../../../lib/utils";
-import { Button } from "../../button";
-import { Input } from "../../input";
+import { Button } from "../../base-components/button";
+import { Input } from "../../base-components/input";
 import { useSearchBar } from "./useSearchBar";
 
 interface SearchBarProps {

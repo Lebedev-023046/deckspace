@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { Field, FieldError, FieldLabel } from "../field";
-import { Input } from "../input";
+import { Field, FieldError, FieldLabel } from "../base-components/field";
+import { Input } from "../base-components/input";
 import type { FormUIProps } from "./types";
 
 export const InputField = ({

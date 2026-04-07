@@ -17,6 +17,6 @@ export const typographyVariants = {
 	title:
 		"scroll-m-20 text-3xl font-extrabold tracking-tight text-balance lg:text-4xl",
 	subtitle: "scroll-m-20 text-2xl font-semibold tracking-tight text-balance",
-	paragraph: "leading-7 [&:not(:first-child)]:mt-6",
+	paragraph: "leading-7",
 	description: "text-muted-foreground leading-6",
 };

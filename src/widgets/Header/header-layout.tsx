@@ -10,7 +10,7 @@ export function HeaderLayout({
 	actionsSlot,
 }: HeaderLayoutProps) {
 	return (
-		<header className="flex justify-between items-center p-4 gap-4">
+		<header className="flex justify-between items-center py-4 gap-4">
 			{logoSlot}
 			{navbarSlot}
 			{actionsSlot}
