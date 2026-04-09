@@ -7,8 +7,6 @@ export const createCustomStyles = <
 	return {
 		control: (base) => ({
 			...base,
-			maxWidth: "18rem",
-			width: "100%",
 		}),
 
 		valueContainer: (base) => ({

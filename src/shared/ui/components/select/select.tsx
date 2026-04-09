@@ -14,6 +14,7 @@ export function Select<Option, IsMulti extends boolean = false>({
 			options={options}
 			styles={createCustomStyles<Option, IsMulti>()}
 			theme={applySelectTheme}
+			className="w-60"
 			{...props}
 		/>
 	);

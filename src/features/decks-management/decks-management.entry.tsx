@@ -1,0 +1,62 @@
+import { useDecksStore } from "@/entities/deck/store/decks.provider";
+import { DeckCard } from "@/entities/deck/ui/deck-card";
+import { Button } from "@/shared/ui/base-components/button";
+import { List } from "@/shared/ui/components/list";
+import { FilterSection } from "./components/filters/filter.section";
+import { DecksManagementLayout } from "./decks-management.layout";
+
+export function DecksManagemenFeture() {
+	const toggleVisibility = (deckId: string) => {
+		console.log({ deckId });
+	};
+
+	const { decksResource } = useDecksStore();
+
+	return (
+		<DecksManagementLayout
+			title="My Decks"
+			description="Create, edit, and organize decks with fast inline actions, clear visibility controls, and metadata that reflects deck readiness rather than study progress."
+			filtersSlot={
+				<FilterSection
+					actions={
+						<Button
+							className="hover:bg-secondary/95"
+							variant="secondary"
+							size="lg"
+						>
+							Create Deck
+						</Button>
+					}
+				/>
+			}
+		>
+			<List
+				className="container grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+				data={decksResource.data()}
+				renderItem={(deck) => (
+					<DeckCard
+						key={deck.id}
+						deckBGImage={deck.coverImageUrl}
+						title={deck.title}
+						// isFavorite={false}
+						isPublic={deck.isPublic}
+						tags={deck.deckTags}
+						cardsCount={deck.totalCards}
+						// progress={0}
+						toggleVisibilitySlot={
+							<Button variant="ghost" onClick={() => toggleVisibility(deck.id)}>
+								{deck.isPublic ? "Public" : "Private"}
+							</Button>
+						}
+						actions={
+							<div>
+								<Button variant="ghost">Edit</Button>
+								<Button variant="destructive">Delete</Button>
+							</div>
+						}
+					/>
+				)}
+			/>
+		</DecksManagementLayout>
+	);
+}

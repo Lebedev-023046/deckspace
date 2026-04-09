@@ -1,7 +1,7 @@
-import { SearchInput } from "./components/SearchInput";
-import { SortBySelect } from "./components/SortBySelect";
-import { TagsSelect } from "./components/TagsSelect";
-import { VisibilitySelect } from "./components/VisibilitySelect";
+import { SearchInput } from "./SearchInput";
+import { SortBySelect } from "./SortBySelect";
+import { TagsSelect } from "./TagsSelect";
+import { VisibilitySelect } from "./VisibilitySelect";
 
 interface FilterSectionProps {
 	actions: React.ReactNode;
