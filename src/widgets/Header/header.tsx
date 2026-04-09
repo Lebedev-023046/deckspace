@@ -16,7 +16,7 @@ export const Header = reatomComponent(() => {
 	return (
 		<HeaderLayout
 			logoSlot={
-				<h1 className="text-2xl text-bold">
+				<h1 className="text-secondary text-2xl font-bold">
 					<Link to={ROUTES.MY_DESKS.path}>Deckspace</Link>
 				</h1>
 			}

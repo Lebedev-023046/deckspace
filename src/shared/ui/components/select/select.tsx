@@ -1,18 +1,18 @@
 import ReactSelect from "react-select";
+import { createCustomStyles } from "./styles";
 import { applySelectTheme } from "./theme";
 import type { SelectProps } from "./types";
 
-const defaultOptions = [
-	{ value: "chocolate", label: "Chocolate" },
-	{ value: "strawberry", label: "Strawberry" },
-	{ value: "vanilla", label: "Vanilla" },
-];
-
-export function Select({ isMulti, options, ...props }: SelectProps) {
+export function Select<Option, IsMulti extends boolean = false>({
+	isMulti,
+	options,
+	...props
+}: SelectProps<Option, IsMulti>) {
 	return (
-		<ReactSelect
+		<ReactSelect<Option, IsMulti>
 			isMulti={isMulti}
-			options={options ?? defaultOptions}
+			options={options}
+			styles={createCustomStyles<Option, IsMulti>()}
 			theme={applySelectTheme}
 			{...props}
 		/>

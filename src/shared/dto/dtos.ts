@@ -124,23 +124,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/cards/by-deck/{deckId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get paginated list of cards in a deck */
-        get: operations["getAllCardsByDeck"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/cards/validate-question": {
         parameters: {
             query?: never;
@@ -195,51 +178,18 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/decks/public": {
+    "/decks": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get public decks with optional search & tag filter */
-        get: operations["getPublicDecks"];
+        /** Get decks with scope, favorites and filters */
+        get: operations["getDecks"];
         put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/public/top": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get top public decks by view count */
-        get: operations["getTopDecks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/public/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a public deck by ID */
-        get: operations["getPublicDeckById"];
-        put?: never;
-        post?: never;
+        /** Create a new deck */
+        post: operations["createDeck"];
         delete?: never;
         options?: never;
         head?: never;
@@ -255,23 +205,6 @@ export interface paths {
         };
         /** Validate deck title uniqueness for current user */
         get: operations["validateDeckTitle"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/my": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get all decks created by the current user */
-        get: operations["getMyDecks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -299,7 +232,7 @@ export interface paths {
         patch: operations["updateDeck"];
         trace?: never;
     };
-    "/decks": {
+    "/decks/{id}/favorite": {
         parameters: {
             query?: never;
             header?: never;
@@ -307,44 +240,11 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put?: never;
-        /** Create a new deck */
-        post: operations["createDeck"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/bulk/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
+        /** Add deck to favorites */
+        put: operations["favoriteDeck"];
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Bulk update visibility for decks owned by current user */
-        patch: operations["bulkUpdateDeckVisibility"];
-        trace?: never;
-    };
-    "/decks/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Bulk delete decks owned by current user */
-        delete: operations["bulkDeleteDecks"];
+        /** Remove deck from favorites */
+        delete: operations["unfavoriteDeck"];
         options?: never;
         head?: never;
         patch?: never;
@@ -385,58 +285,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/me/decks/favorites": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get all favorite decks */
-        get: operations["getFavoriteDecks"];
-        put?: never;
-        /** Add deck to favorites */
-        post: operations["addFavoriteDeck"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/me/decks/favorites/ids": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get all favorite deck ids */
-        get: operations["getFavoriteDeckIds"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/me/decks/favorites/{deckId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Remove deck from favorites */
-        delete: operations["removeFavoriteDeck"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/tags": {
         parameters: {
             query?: never;
@@ -449,23 +297,6 @@ export interface paths {
         put?: never;
         /** Create a new tag */
         post: operations["createDeckTag"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/{deckId}/tags": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get tags for a deck */
-        get: operations["getOneDeckTags"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -488,24 +319,6 @@ export interface paths {
         head?: never;
         /** Update tag */
         patch: operations["updateDeckTag"];
-        trace?: never;
-    };
-    "/decks/{deckId}/tags/{tagId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Attach a tag to a deck */
-        post: operations["addDeckTag"];
-        /** Detach a tag from a deck */
-        delete: operations["deleteDeckTag"];
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/users/me": {
@@ -674,119 +487,188 @@ export interface components {
             ids: string[];
         };
         UpdateCardDto: Record<string, never>;
+        ApiResponseDto: {
+            success: boolean;
+            message?: string;
+            error?: string;
+            statusCode: number;
+        };
+        DeckOwnerDto: {
+            /** @example user-id */
+            id: string;
+            /** @example Dmitry */
+            name: string;
+        };
+        DeckTagDto: {
+            /** @example tag-id */
+            id: string;
+            /** @example React */
+            name: string;
+        };
+        DeckTagRelationDto: {
+            /** @example deck-id */
+            deckId: string;
+            /** @example tag-id */
+            tagId: string;
+            tag: components["schemas"]["DeckTagDto"];
+        };
+        DeckSummaryDto: {
+            /** @example deck-id */
+            id: string;
+            /** @example Frontend Interview Questions */
+            title: string;
+            /** @example A collection of questions for frontend interviews */
+            description: string;
+            /** @example true */
+            isPublic: boolean;
+            /** @example /uploads/deck-covers/frontend-interview.png */
+            coverImageUrl: string;
+            /** @example 42 */
+            totalCards: number;
+            /** @example user-id */
+            ownerId: string;
+            /** @example 123 */
+            views: number;
+            /** @example 456 */
+            totalReviews: number;
+            /** @example 2026-04-07T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-07T10:00:00.000Z */
+            updatedAt: string;
+            owner: components["schemas"]["DeckOwnerDto"];
+            deckTags: components["schemas"]["DeckTagRelationDto"][];
+        };
+        DeckOptionDto: {
+            /** @example option-id */
+            id: string;
+            /** @example useState */
+            text: string;
+            /** @example true */
+            isCorrect: boolean;
+            /** @example 2026-04-07T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-07T10:00:00.000Z */
+            updatedAt: string;
+        };
+        DeckCardDto: {
+            /** @example card-id */
+            id: string;
+            /** @example What hook stores local state in React? */
+            question: string;
+            /**
+             * @example SINGLE_CHOICE
+             * @enum {string}
+             */
+            type: "SINGLE_CHOICE" | "MULTI_CHOICE" | "INFO";
+            /** @example State is stored with useState */
+            answer?: Record<string, never> | null;
+            /** @example deck-id */
+            deckId: string;
+            /** @example 2026-04-07T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-07T10:00:00.000Z */
+            updatedAt: string;
+            options: components["schemas"]["DeckOptionDto"][];
+        };
+        DeckDetailDto: {
+            /** @example deck-id */
+            id: string;
+            /** @example Frontend Interview Questions */
+            title: string;
+            /** @example A collection of questions for frontend interviews */
+            description: string;
+            /** @example true */
+            isPublic: boolean;
+            /** @example /uploads/deck-covers/frontend-interview.png */
+            coverImageUrl: string;
+            /** @example 42 */
+            totalCards: number;
+            /** @example user-id */
+            ownerId: string;
+            /** @example 123 */
+            views: number;
+            /** @example 456 */
+            totalReviews: number;
+            /** @example 2026-04-07T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-07T10:00:00.000Z */
+            updatedAt: string;
+            owner: components["schemas"]["DeckOwnerDto"];
+            deckTags: components["schemas"]["DeckTagRelationDto"][];
+            cards: components["schemas"]["DeckCardDto"][];
+        };
+        PaginatedDeckDto: {
+            items: components["schemas"]["DeckSummaryDto"][];
+            /** @example 25 */
+            total: number;
+            /** @example 1 */
+            page: number;
+            /** @example 10 */
+            limit: number;
+            /** @example 3 */
+            lastPage: number;
+        };
         CreateDeckDto: {
             /**
-             * @description Title of the deck
+             * @description Deck title shown to users
              * @example Frontend Interview Questions
              */
             title: string;
             /**
-             * @description Optional description of the deck
+             * @description Optional short description of the deck
              * @example A collection of questions for frontend interviews
              */
             description?: string;
             /**
-             * @description Number of cards in the deck
-             * @example 0
-             */
-            totalCards?: number;
-            /**
-             * @description Whether the deck is publicly visible
+             * @description Whether the deck is visible in the public catalog
              * @default true
              * @example true
              */
             isPublic: boolean;
             /**
+             * @description List of tag ids assigned to the deck
              * @example [
              *       "tagId1",
              *       "tagId2"
              *     ]
              */
             tagIds?: string[];
-            /** @example https://... */
+            /**
+             * @description Public URL of the uploaded deck cover image
+             * @example /uploads/deck-covers/frontend-interview.png
+             */
             coverImageUrl?: string;
-            /**
-             * @example [
-             *       {
-             *         "question": "What is JSX?",
-             *         "answer": "JSX is ...",
-             *         "type": "open"
-             *       },
-             *       {
-             *         "question": "React is a library?",
-             *         "answer": "true",
-             *         "type": "boolean"
-             *       }
-             *     ]
-             */
-            cards?: string[];
-        };
-        BulkUpdateDeckVisibilityDto: {
-            /**
-             * @example [
-             *       "deck-1",
-             *       "deck-2"
-             *     ]
-             */
-            ids: string[];
-            /** @example false */
-            isPublic: boolean;
-        };
-        BulkDeleteDecksDto: {
-            /**
-             * @example [
-             *       "deck-1",
-             *       "deck-2"
-             *     ]
-             */
-            ids: string[];
         };
         UpdateDeckDto: {
             /**
-             * @description Title of the deck
+             * @description Deck title shown to users
              * @example Frontend Interview Questions
              */
             title?: string;
             /**
-             * @description Optional description of the deck
+             * @description Optional short description of the deck
              * @example A collection of questions for frontend interviews
              */
             description?: string;
             /**
-             * @description Number of cards in the deck
-             * @example 0
-             */
-            totalCards?: number;
-            /**
-             * @description Whether the deck is publicly visible
+             * @description Whether the deck is visible in the public catalog
              * @default true
              * @example true
              */
             isPublic: boolean;
             /**
+             * @description List of tag ids assigned to the deck
              * @example [
              *       "tagId1",
              *       "tagId2"
              *     ]
              */
             tagIds?: string[];
-            /** @example https://... */
-            coverImageUrl?: string;
             /**
-             * @example [
-             *       {
-             *         "question": "What is JSX?",
-             *         "answer": "JSX is ...",
-             *         "type": "open"
-             *       },
-             *       {
-             *         "question": "React is a library?",
-             *         "answer": "true",
-             *         "type": "boolean"
-             *       }
-             *     ]
+             * @description Public URL of the uploaded deck cover image
+             * @example /uploads/deck-covers/frontend-interview.png
              */
-            cards?: string[];
+            coverImageUrl?: string;
         };
         ReviewCardDto: {
             /**
@@ -807,10 +689,6 @@ export interface components {
              *     ]
              */
             answers?: string[];
-        };
-        AddFavoriteDeckDto: {
-            /** @example deck-id */
-            deckId: string;
         };
         CreateTagDto: {
             /** @example React */
@@ -1016,29 +894,6 @@ export interface operations {
             };
         };
     };
-    getAllCardsByDeck: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                deckId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Paginated cards in the deck */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     validateCardQuestion: {
         parameters: {
             query: {
@@ -1169,16 +1024,21 @@ export interface operations {
             };
         };
     };
-    getPublicDecks: {
+    getDecks: {
         parameters: {
             query?: {
+                /** @description `public` returns public decks, `mine` returns current user decks */
+                scope?: "public" | "mine";
                 page?: number;
                 limit?: number;
-                query?: string;
-                tagId?: string;
-                sortBy?: "createdAt" | "updatedAt" | "title" | "views" | "totalReviews" | "totalCards";
-                sortOrder?: "asc" | "desc";
-                isPublic?: boolean;
+                search?: string;
+                /** @description Filter by tag ids. Supports repeated query params: `?tagIds=tag-1&tagIds=tag-2` */
+                tagIds?: string[];
+                sortBy?: "last_updated" | "newest" | "oldest";
+                /** @description For `scope=mine`: `public`, `private`, or `all`. For `scope=public`, only public decks are returned */
+                visibility?: "public" | "private" | "all";
+                /** @description When true, limits results to decks favorited by current user */
+                favorite?: boolean;
             };
             header?: never;
             path?: never;
@@ -1186,59 +1046,42 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Paginated (and filtered) public decks */
+            /** @description Paginated (and filtered) deck list */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
-            };
-        };
-    };
-    getTopDecks: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Array of top decks */
-            200: {
-                headers: {
-                    [name: string]: unknown;
+                content: {
+                    "application/json": components["schemas"]["ApiResponseDto"] & {
+                        data?: components["schemas"]["PaginatedDeckDto"];
+                    };
                 };
-                content?: never;
             };
         };
     };
-    getPublicDeckById: {
+    createDeck: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                id: string;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Single public deck by ID */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDeckDto"];
             };
-            /** @description Deck not found */
-            404: {
+        };
+        responses: {
+            /** @description Deck created successfully */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ApiResponseDto"] & {
+                        data?: components["schemas"]["DeckSummaryDto"];
+                    };
+                };
             };
         };
     };
@@ -1263,32 +1106,6 @@ export interface operations {
             };
         };
     };
-    getMyDecks: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-                query?: string;
-                tagId?: string;
-                sortBy?: "createdAt" | "updatedAt" | "title" | "views" | "totalReviews" | "totalCards";
-                sortOrder?: "asc" | "desc";
-                isPublic?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description List of user's own decks */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     getDeckById: {
         parameters: {
             query?: never;
@@ -1305,7 +1122,11 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ApiResponseDto"] & {
+                        data?: components["schemas"]["DeckDetailDto"];
+                    };
+                };
             };
             /** @description Deck not found */
             404: {
@@ -1356,46 +1177,26 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
-            };
-        };
-    };
-    createDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDeckDto"];
-            };
-        };
-        responses: {
-            /** @description Deck created successfully */
-            201: {
-                headers: {
-                    [name: string]: unknown;
+                content: {
+                    "application/json": components["schemas"]["ApiResponseDto"] & {
+                        data?: components["schemas"]["DeckSummaryDto"];
+                    };
                 };
-                content?: never;
             };
         };
     };
-    bulkUpdateDeckVisibility: {
+    favoriteDeck: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BulkUpdateDeckVisibilityDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Bulk visibility update result */
+            /** @description Deck favorited */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1404,20 +1205,18 @@ export interface operations {
             };
         };
     };
-    bulkDeleteDecks: {
+    unfavoriteDeck: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                id: string;
+            };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BulkDeleteDecksDto"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description Bulk delete result */
+            /** @description Deck unfavorited */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1492,84 +1291,6 @@ export interface operations {
             };
         };
     };
-    getFavoriteDecks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description List of favorites with deck data */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    addFavoriteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddFavoriteDeckDto"];
-            };
-        };
-        responses: {
-            /** @description Deck favorited */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    getFavoriteDeckIds: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description List of favorite deck ids */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    removeFavoriteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                deckId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Deck unfavorited */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     getAllDeckTags: {
         parameters: {
             query?: {
@@ -1614,26 +1335,6 @@ export interface operations {
             };
         };
     };
-    getOneDeckTags: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                deckId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description List of deck tags */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     deleteTag: {
         parameters: {
             query?: never;
@@ -1670,48 +1371,6 @@ export interface operations {
         };
         responses: {
             /** @description Tag updated */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    addDeckTag: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                deckId: string;
-                tagId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Tag attached to deck */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    deleteDeckTag: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                deckId: string;
-                tagId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Tag detached from deck */
             200: {
                 headers: {
                     [name: string]: unknown;

@@ -1,5 +1,4 @@
 import { Badge } from "@/shared/ui/base-components/badge";
-import { Progress } from "@/shared/ui/base-components/progress";
 import { Typography } from "@/shared/ui/components/typography";
 
 type Tag = {
@@ -10,11 +9,11 @@ type Tag = {
 interface DeckCardProps {
 	deckBGImage?: string;
 	title: string;
-	isFavorite?: boolean;
+	// isFavorite?: boolean;
 	isPublic?: boolean;
 	tags: Tag[];
 	cardsCount: number;
-	progress: number;
+	// progress: number;
 	toggleVisibilitySlot?: React.ReactNode;
 	actions?: React.ReactNode;
 }
@@ -22,7 +21,7 @@ interface DeckCardProps {
 export function DeckCard({
 	deckBGImage,
 	title = "Frontend Interview Questions",
-	isFavorite = false,
+	// isFavorite = false,
 	isPublic = false,
 	tags = [
 		{
@@ -35,7 +34,7 @@ export function DeckCard({
 		},
 	],
 	cardsCount = 128,
-	progress = 76,
+	// progress = 76,
 	toggleVisibilitySlot = null,
 	actions = null,
 }: DeckCardProps) {
@@ -64,7 +63,7 @@ export function DeckCard({
 					<Typography variant="description">{cardsCount} cards</Typography>
 					{visibilitySlot}
 				</div>
-				<div className="flex flex-col gap-2">
+				{/*<div className="flex flex-col gap-2">
 					<div className="flex justify-between gap-4">
 						<Typography variant="description">Deck readiness</Typography>
 						<Typography variant="description">{progress}% ready</Typography>
@@ -75,7 +74,7 @@ export function DeckCard({
 						className="h-2"
 						barClassName="bg-secondary"
 					/>
-				</div>
+				</div>*/}
 				<div className="flex justify-between gap-4 mt-2">
 					<Typography variant="description">
 						Visibility Toggle: {toggleVisibilitySlot}

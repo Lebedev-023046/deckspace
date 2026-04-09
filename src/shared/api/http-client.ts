@@ -10,7 +10,18 @@ export const httpClient = axios.create({
 	},
 });
 
+export type WithMeta<T> = {
+	items: T;
+	meta: {
+		total: number;
+		page: number;
+		limit: number;
+		lastPage: number;
+	};
+};
+
 export type ApiResponse<T> = Promise<AxiosResponse<T>>;
+export type ApiResponseWithMeta<T> = Promise<AxiosResponse<WithMeta<T>>>;
 
 export type RequestConfig<Params = undefined> = Params extends undefined
 	? { config?: OriginalAxiosRequestConfig }
