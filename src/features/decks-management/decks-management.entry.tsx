@@ -6,14 +6,15 @@ import NiceModal from "@ebay/nice-modal-react";
 import { reatomComponent } from "@reatom/react";
 import { FilterSection } from "./components/filters/filter.section";
 import { DecksManagementLayout } from "./decks-management.layout";
-import { CreateDeckModal } from "./modals/create-deck.modal";
+import { CreateDeckModal } from "./form-dialogs/create-deck-form-dialog/dialog/create-deck.dialog";
+import { UpdateDeckModal } from "./form-dialogs/update-deck-form-dialog/dialog/update-deck.dialog";
 
 export const DecksManagemenFeture = reatomComponent(() => {
 	const toggleVisibility = (deckId: string) => {
 		console.log({ deckId });
 	};
 
-	const { decksResource, createDeck } = useDecksStore();
+	const { decksResource, createDeck, updateDeck, deleteDeck } = useDecksStore();
 
 	return (
 		<DecksManagementLayout
@@ -28,7 +29,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 							size="lg"
 							onClick={() =>
 								NiceModal.show(CreateDeckModal, {
-									onSubmitAction: createDeck,
+									createAction: createDeck,
 								})
 							}
 						>
@@ -45,7 +46,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 					<DeckCard
 						key={deck.id}
 						deckBGImage={deck.coverImageUrl}
-						title={deck.title}
+						title={deck.title()}
 						// isFavorite={false}
 						isPublic={deck.isPublic}
 						tags={deck.deckTags}
@@ -58,8 +59,23 @@ export const DecksManagemenFeture = reatomComponent(() => {
 						}
 						actions={
 							<div>
-								<Button variant="ghost">Edit</Button>
-								<Button variant="destructive">Delete</Button>
+								<Button
+									variant="ghost"
+									onClick={() =>
+										NiceModal.show(UpdateDeckModal, {
+											updateAction: updateDeck,
+											deck,
+										})
+									}
+								>
+									Edit
+								</Button>
+								<Button
+									variant="destructive"
+									onClick={() => deleteDeck(deck.id)}
+								>
+									Delete
+								</Button>
 							</div>
 						}
 					/>

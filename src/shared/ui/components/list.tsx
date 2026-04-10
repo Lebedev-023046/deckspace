@@ -13,7 +13,6 @@ export function List<Data extends { id: number | string }>({
 	className,
 	...props
 }: ListProps<Data>) {
-	console.log(data);
 	return (
 		<ul className={cn("list-none", className)} {...props}>
 			{data.map((item) => (

@@ -8,7 +8,10 @@ import {
 	wrap,
 } from "@reatom/core";
 import type { SortByFilter, VisibilityFilter } from "../model/deck.model";
-import type { CreateDeckPayload } from "../repository/deck.types";
+import type {
+	CreateDeckPayload,
+	UpdateDeckPayload,
+} from "../repository/deck.types";
 import { DeckService } from "../service/deck.service";
 
 interface Filters {
@@ -45,10 +48,23 @@ export const createDecksStore = (deckService: DeckService) => {
 
 	const createDeck = action(async (deckPayload: CreateDeckPayload) => {
 		const deck = await deckService.createDeck(deckPayload);
-		decksResource.data.set((prev) => [...prev, ...deck]);
+		decksResource.data.set((prev) => [deck, ...prev]);
 	}).extend(withAsync());
 
-	return { filters, decksResource, createDeck };
+	const updateDeck = action(async (deck: UpdateDeckPayload) => {
+		console.log({ deck });
+		const updatedDeck = await deckService.updateDeck(deck);
+		decksResource.data.set((prev) =>
+			prev.map((d) => (d.id === deck.id ? updatedDeck : d)),
+		);
+	}).extend(withAsync());
+
+	const deleteDeck = action(async (id: string) => {
+		await deckService.deleteDeck(id);
+		decksResource.data.set((prev) => prev.filter((deck) => deck.id !== id));
+	}).extend(withAsync());
+
+	return { filters, decksResource, createDeck, updateDeck, deleteDeck };
 };
 
 export type DecksStore = ReturnType<typeof createDecksStore>;

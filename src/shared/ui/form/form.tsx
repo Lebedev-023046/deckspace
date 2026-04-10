@@ -16,7 +16,7 @@ interface FormProps<
 	children: (
 		form: UseFormReturn<TFieldsValue, TContext, TTransformedValues>,
 	) => React.ReactNode;
-	onSubmit: (values: TTransformedValues) => void | Promise<void>;
+	onSubmit?: (values: TTransformedValues) => void | Promise<void>;
 }
 
 export function Form<
@@ -33,9 +33,7 @@ export function Form<
 		<FormProvider {...form}>
 			<form
 				className={cn("flex flex-col gap-5", className)}
-				onSubmit={form.handleSubmit(onSubmit, (errors) => {
-					console.log("ERRORS", errors);
-				})}
+				onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}
 			>
 				{children(form)}
 			</form>

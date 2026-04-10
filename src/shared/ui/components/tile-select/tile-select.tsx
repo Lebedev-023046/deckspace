@@ -11,7 +11,6 @@ import {
 } from "@/shared/ui/base-components/radio-group";
 import { coverThemes } from "./utils/themes";
 import type { CoverTheme } from "./utils/types";
-import { createDeckCoverPreview } from "./utils/utils";
 
 type TileSelectProps = {
 	value?: string;
@@ -42,8 +41,7 @@ export function TileSelect({
 				value={value}
 			>
 				{options.map((theme) => {
-					const preview = createDeckCoverPreview(theme);
-					const isSelected = value === theme.id;
+					const isSelected = value === theme.assetPath;
 
 					return (
 						<label
@@ -57,13 +55,13 @@ export function TileSelect({
 						>
 							<RadioGroupItem
 								className="absolute inset-0 opacity-0 pointer-events-none"
-								value={theme.id}
+								value={theme.assetPath}
 							/>
 							<div className="p-2">
 								<div
 									aria-hidden="true"
 									className="min-h-10 w-full rounded-lg bg-cover bg-center bg-no-repeat"
-									style={{ backgroundImage: `url("${preview}")` }}
+									style={{ backgroundImage: `url("${theme.assetPath}")` }}
 								/>
 								<div
 									aria-hidden="true"

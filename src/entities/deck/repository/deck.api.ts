@@ -9,6 +9,7 @@ import type {
 	CreateDeckPayload,
 	DeckDTO,
 	DecksQueryParams,
+	UpdateDeckPayload,
 } from "./deck.types";
 
 const ENDPOINT = "/decks";
@@ -31,5 +32,20 @@ export class DeckApi implements DeckRepository {
 		config,
 	}: RequestConfig<CreateDeckPayload>): ApiResponse<DeckDTO> {
 		return httpClient.post(ENDPOINT, params, config);
+	}
+
+	async updateDeck({
+		params,
+		config,
+	}: RequestConfig<UpdateDeckPayload>): ApiResponse<DeckDTO> {
+		const { id, ...rest } = params;
+
+		return httpClient.put(`${ENDPOINT}/${id}`, rest, config);
+	}
+
+	async deleteDeck({
+		params,
+	}: RequestConfig<{ id: string }>): ApiResponse<{ id: string }> {
+		return httpClient.delete(`${ENDPOINT}/${params?.id}`);
 	}
 }

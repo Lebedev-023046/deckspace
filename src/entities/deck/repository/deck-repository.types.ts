@@ -7,6 +7,7 @@ import type {
 	CreateDeckPayload,
 	DeckDTO,
 	DecksQueryParams,
+	UpdateDeckPayload,
 } from "./deck.types";
 
 export interface DeckRepository {
@@ -20,10 +21,10 @@ export interface DeckRepository {
 	createDeck(
 		requestConfig?: RequestConfig<CreateDeckPayload>,
 	): ApiResponse<DeckDTO>;
-	// updateDeck(
-	// 	requestConfig?: RequestConfig<updateDeckPayload>,
-	// ): Promise<deckDTO>;
-	// deleteDeck(
-	// 	requestConfig?: RequestConfig<{ id: string }>,
-	// ): Promise<{ id: string }>;
+	updateDeck(
+		requestConfig?: RequestConfig<UpdateDeckPayload>,
+	): ApiResponse<DeckDTO>;
+	deleteDeck(
+		requestConfig?: RequestConfig<{ id: string }>,
+	): ApiResponse<{ id: string }>;
 }

@@ -13,8 +13,8 @@ type DialogProps = {
 	title: string;
 	children: ReactNode;
 	open: boolean;
+	isLoading?: boolean;
 	onOpenChange?: (open: boolean) => void;
-	formId?: string;
 	actionText?: string;
 	onOk?: () => void;
 	onCancel?: () => void;
@@ -23,6 +23,7 @@ type DialogProps = {
 export const Dialog = ({
 	title,
 	actionText,
+	isLoading,
 	children,
 	open,
 	onOpenChange,
@@ -44,7 +45,7 @@ export const Dialog = ({
 							Cancel
 						</Button>
 
-						<Button onClick={onOk} variant="secondary">
+						<Button isLoading={isLoading} onClick={onOk} variant="secondary">
 							{actionText ?? "Save"}
 						</Button>
 					</DialogFooter>
