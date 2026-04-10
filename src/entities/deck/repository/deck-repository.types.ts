@@ -2,7 +2,6 @@ import type {
 	ApiResponseWithMeta,
 	RequestConfig,
 } from "@/shared/api/http-client";
-import type { DeckTag } from "../model/deck";
 import type { DeckDTO, DecksQueryParams } from "./deck.types";
 
 export interface DeckRepository {
@@ -12,9 +11,6 @@ export interface DeckRepository {
 	getFavoriteDecks(
 		requestConfig?: RequestConfig,
 	): ApiResponseWithMeta<DeckDTO[]>;
-	getAllDeckTags(
-		requestConfig?: RequestConfig<DecksQueryParams>,
-	): ApiResponseWithMeta<DeckTag[]>;
 	// getDeckById(requestConfig: RequestConfig<{ id: string }>): Promise<deckDTO>;
 	// createDeck(
 	// 	requestConfig?: RequestConfig<createDeckPayload>,

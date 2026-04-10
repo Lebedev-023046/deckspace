@@ -1,5 +1,5 @@
-import type { Deck, DeckTag } from "../model/deck";
 import { DeckModel } from "../model/deck.model";
+import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
 import { DeckApi } from "../repository/deck.api";
 import type { DecksQueryParams } from "../repository/deck.types";
@@ -24,17 +24,6 @@ export class DeckService {
 		});
 
 		return DeckModel.fromDeckDTO(data.items);
-	}
-
-	async getAllDeckTags(): Promise<DeckTag[]> {
-		const { data } = await this.deckRepository.getAllDeckTags({
-			config: {
-				params: {
-					limit: Infinity,
-				},
-			},
-		});
-		return DeckModel.fromDeckTagDTO(data.items);
 	}
 }
 

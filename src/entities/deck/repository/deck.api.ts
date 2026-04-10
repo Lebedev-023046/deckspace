@@ -4,21 +4,11 @@ import {
 	type RequestConfig,
 } from "@/shared/api/http-client";
 import type { DeckRepository } from "./deck-repository.types";
-import type {
-	DeckDTO,
-	DecksQueryParams,
-	DeckTagDTO,
-	DeckTagsQueryParams,
-} from "./deck.types";
+import type { DeckDTO, DecksQueryParams } from "./deck.types";
 
 const ENDPOINT = "/decks";
 
 export class DeckApi implements DeckRepository {
-	async getAllDeckTags(
-		requestConfig?: RequestConfig<DeckTagsQueryParams>,
-	): ApiResponseWithMeta<DeckTagDTO[]> {
-		return httpClient.get(`${ENDPOINT}-tags`, requestConfig?.config);
-	}
 	async getDecks(
 		requestConfig?: RequestConfig<DecksQueryParams>,
 	): ApiResponseWithMeta<DeckDTO[]> {

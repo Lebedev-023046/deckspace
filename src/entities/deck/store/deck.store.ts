@@ -34,12 +34,7 @@ export const createDecksStore = (deckService: DeckService) => {
 		return decks;
 	}).extend(withAsyncData({ initState: [] }));
 
-	const tagsResource = computed(async () => {
-		const tags = await deckService.getAllDeckTags();
-		return tags;
-	}).extend(withAsyncData({ initState: [] }));
-
-	return { filters, decksResource, tagsResource };
+	return { filters, decksResource };
 };
 
 export type DecksStore = ReturnType<typeof createDecksStore>;

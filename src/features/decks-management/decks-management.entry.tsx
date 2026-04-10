@@ -1,9 +1,11 @@
-import { useDecksStore } from "@/entities/deck/store/decks.provider";
+import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { DeckCard } from "@/entities/deck/ui/deck-card";
 import { Button } from "@/shared/ui/base-components/button";
 import { List } from "@/shared/ui/components/list";
+import NiceModal from "@ebay/nice-modal-react";
 import { FilterSection } from "./components/filters/filter.section";
 import { DecksManagementLayout } from "./decks-management.layout";
+import { CreateDeckModal } from "./modals/create-deck.modal";
 
 export function DecksManagemenFeture() {
 	const toggleVisibility = (deckId: string) => {
@@ -23,6 +25,7 @@ export function DecksManagemenFeture() {
 							className="hover:bg-secondary/95"
 							variant="secondary"
 							size="lg"
+							onClick={() => NiceModal.show(CreateDeckModal, {})}
 						>
 							Create Deck
 						</Button>

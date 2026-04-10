@@ -1,5 +1,5 @@
 import { DeckModel, type SortByFilter } from "@/entities/deck/model/deck.model";
-import { useDecksStore } from "@/entities/deck/store/decks.provider";
+import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 

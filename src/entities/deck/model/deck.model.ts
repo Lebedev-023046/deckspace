@@ -1,5 +1,5 @@
-import type { DeckDTO, DeckTagDTO } from "../repository/deck.types";
-import type { Deck, DeckTag } from "./deck";
+import type { DeckDTO } from "../repository/deck.types";
+import type { Deck } from "./deck.types";
 
 export const visibilityFilterValues = ["all", "public", "private"] as const;
 export const sortByFilterValues = ["last_updated", "newest", "oldest"] as const;
@@ -27,23 +27,6 @@ export class DeckModel {
 				id: tagInfo.tag.id,
 				name: tagInfo.tag.name,
 			})),
-		}));
-	}
-
-	static fromDeckTagDTO(dto: DeckTagDTO[]): DeckTag[] {
-		if (!Array.isArray(dto)) {
-			throw new Error("Not valid deckTagDTO array");
-		}
-		return dto.map((item) => ({
-			id: item.id,
-			name: item.name,
-		}));
-	}
-
-	static getTagsOptions(tags: DeckTag[]) {
-		return tags.map((tag) => ({
-			value: tag.id,
-			label: tag.name,
 		}));
 	}
 

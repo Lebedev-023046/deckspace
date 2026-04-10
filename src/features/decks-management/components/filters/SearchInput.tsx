@@ -1,4 +1,4 @@
-import { useDecksStore } from "@/entities/deck/store/decks.provider";
+import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { Input } from "@/shared/ui/base-components/input";
 import { reatomComponent } from "@reatom/react";
 import { Search } from "lucide-react";

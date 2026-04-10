@@ -1,3 +1,5 @@
+import type { DeckTag } from "@/entities/deck-tag/model/deck-tag.types";
+
 export interface Deck {
 	id: string;
 	title: string;
@@ -8,9 +10,4 @@ export interface Deck {
 	ownerId: string;
 	owner: { id: string; name: string };
 	deckTags: DeckTag[];
-}
-
-export interface DeckTag {
-	id: string;
-	name: string;
 }

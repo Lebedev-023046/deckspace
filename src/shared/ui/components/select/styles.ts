@@ -5,6 +5,9 @@ export const createCustomStyles = <
 	IsMulti extends boolean = boolean,
 >(): StylesConfig<Option, IsMulti, GroupBase<Option>> => {
 	return {
+		container: (base) => ({
+			...base,
+		}),
 		control: (base) => ({
 			...base,
 		}),
@@ -18,7 +21,7 @@ export const createCustomStyles = <
 
 		multiValue: (base) => ({
 			...base,
-			flex: "1 0 auto",
+			flex: "0 0 auto",
 		}),
 	};
 };

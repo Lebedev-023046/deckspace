@@ -1,3 +1,4 @@
+import { cn } from "@/shared/lib/utils";
 import {
 	FormProvider,
 	type FieldValues,
@@ -9,6 +10,7 @@ interface FormProps<
 	TContext = any,
 	TTransformedValues = TFieldsValue,
 > {
+	id?: string;
 	form: UseFormReturn<TFieldsValue, TContext, TTransformedValues>;
 	className?: string;
 	children: (
@@ -29,7 +31,12 @@ export function Form<
 }: FormProps<TFieldsValues, TContext, TTransformedValues>) {
 	return (
 		<FormProvider {...form}>
-			<form className={className} onSubmit={form.handleSubmit(onSubmit)}>
+			<form
+				className={cn("flex flex-col gap-5", className)}
+				onSubmit={form.handleSubmit(onSubmit, (errors) => {
+					console.log("ERRORS", errors);
+				})}
+			>
 				{children(form)}
 			</form>
 		</FormProvider>
