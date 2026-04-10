@@ -2,7 +2,10 @@ import { DeckModel } from "../model/deck.model";
 import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
 import { DeckApi } from "../repository/deck.api";
-import type { DecksQueryParams } from "../repository/deck.types";
+import type {
+	CreateDeckPayload,
+	DecksQueryParams,
+} from "../repository/deck.types";
 
 export interface DeckService {
 	getDecks(params: DecksQueryParams): Promise<Deck[]>;
@@ -24,6 +27,16 @@ export class DeckService {
 		});
 
 		return DeckModel.fromDeckDTO(data.items);
+	}
+
+	async createDeck(deck: CreateDeckPayload): Promise<Deck[]> {
+		const { data } = await this.deckRepository.createDeck({
+			params: {
+				...deck,
+			},
+		});
+
+		return DeckModel.fromDeckDTO([data]);
 	}
 }
 

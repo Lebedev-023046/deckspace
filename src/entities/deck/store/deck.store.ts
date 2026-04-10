@@ -1,5 +1,14 @@
-import { atom, computed, sleep, withAsyncData, wrap } from "@reatom/core";
+import {
+	action,
+	atom,
+	computed,
+	sleep,
+	withAsync,
+	withAsyncData,
+	wrap,
+} from "@reatom/core";
 import type { SortByFilter, VisibilityFilter } from "../model/deck.model";
+import type { CreateDeckPayload } from "../repository/deck.types";
 import { DeckService } from "../service/deck.service";
 
 interface Filters {
@@ -34,7 +43,12 @@ export const createDecksStore = (deckService: DeckService) => {
 		return decks;
 	}).extend(withAsyncData({ initState: [] }));
 
-	return { filters, decksResource };
+	const createDeck = action(async (deckPayload: CreateDeckPayload) => {
+		const deck = await deckService.createDeck(deckPayload);
+		decksResource.data.set((prev) => [...prev, ...deck]);
+	}).extend(withAsync());
+
+	return { filters, decksResource, createDeck };
 };
 
 export type DecksStore = ReturnType<typeof createDecksStore>;

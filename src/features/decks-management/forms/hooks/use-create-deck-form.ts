@@ -19,7 +19,8 @@ export const useCreateDeckForm = ({ defaultValues, schema }: Props) => {
 			description: defaultValues?.description ?? "",
 			isPublic: defaultValues?.isPublic ?? false,
 			tagIds: defaultValues?.tagIds ?? [],
-			coverImgUrl: defaultValues?.coverImgUrl ?? "",
+			coverThemeId: undefined,
+			coverImageUrl: defaultValues?.coverImageUrl ?? "",
 		},
 	});
 

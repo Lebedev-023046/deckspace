@@ -3,12 +3,18 @@ import axios, {
 	type AxiosRequestConfig as OriginalAxiosRequestConfig,
 } from "axios";
 
+import qs from "qs";
+
 export const httpClient = axios.create({
 	baseURL: "http://localhost:3000",
 	headers: {
 		"Content-Type": "application/json",
 	},
 });
+
+httpClient.defaults.paramsSerializer = {
+	serialize: (params) => qs.stringify(params, { arrayFormat: "repeat" }),
+};
 
 export type WithMeta<T> = {
 	items: T;

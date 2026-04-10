@@ -3,16 +3,17 @@ import { DeckCard } from "@/entities/deck/ui/deck-card";
 import { Button } from "@/shared/ui/base-components/button";
 import { List } from "@/shared/ui/components/list";
 import NiceModal from "@ebay/nice-modal-react";
+import { reatomComponent } from "@reatom/react";
 import { FilterSection } from "./components/filters/filter.section";
 import { DecksManagementLayout } from "./decks-management.layout";
 import { CreateDeckModal } from "./modals/create-deck.modal";
 
-export function DecksManagemenFeture() {
+export const DecksManagemenFeture = reatomComponent(() => {
 	const toggleVisibility = (deckId: string) => {
 		console.log({ deckId });
 	};
 
-	const { decksResource } = useDecksStore();
+	const { decksResource, createDeck } = useDecksStore();
 
 	return (
 		<DecksManagementLayout
@@ -25,7 +26,11 @@ export function DecksManagemenFeture() {
 							className="hover:bg-secondary/95"
 							variant="secondary"
 							size="lg"
-							onClick={() => NiceModal.show(CreateDeckModal, {})}
+							onClick={() =>
+								NiceModal.show(CreateDeckModal, {
+									onSubmitAction: createDeck,
+								})
+							}
 						>
 							Create Deck
 						</Button>
@@ -62,4 +67,4 @@ export function DecksManagemenFeture() {
 			/>
 		</DecksManagementLayout>
 	);
-}
+});

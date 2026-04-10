@@ -1,6 +1,6 @@
 import { createDI } from "@/shared/lib/react/create-di";
 import { useState } from "react";
-import type { DeckService } from "../service/deck.service";
+import { DeckService } from "../service/deck.service";
 import { createDecksStore, type DecksStore } from "./deck.store";
 
 export const { Injector, useDI: useDecksStore } = createDI<DecksStore>();

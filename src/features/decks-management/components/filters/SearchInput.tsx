@@ -10,7 +10,6 @@ export const SearchInput = reatomComponent(() => {
 			value={filters().search}
 			onChange={(e) => filters.set({ ...filters(), search: e.target.value })}
 			placeholder="Search decks..."
-			className="w-[18rem] max-w-100"
 			leftIcon={<Search />}
 		/>
 	);

@@ -16,7 +16,7 @@ export function FilterSection({ actions }: FilterSectionProps) {
 					<TagsSelect />
 					<VisibilitySelect />
 				</div>
-				<div className="flex items-center gap-4 flex-wrap">
+				<div className="flex items-center justify-end gap-4 flex-wrap">
 					<SortBySelect />
 					{actions}
 				</div>

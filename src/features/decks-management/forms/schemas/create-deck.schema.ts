@@ -5,7 +5,8 @@ export const createDeckSchema = z.object({
 	description: z.string().optional(),
 	isPublic: z.boolean(),
 	tagIds: z.array(z.string()).optional(),
-	coverImgUrl: z.string().optional(),
+	coverThemeId: z.string().optional(),
+	coverImageUrl: z.string().optional(),
 });
 
 export type CreateDeckFormInput = z.input<typeof createDeckSchema>;

@@ -31,7 +31,7 @@ export const Dialog = ({
 }: DialogProps) => {
 	return (
 		<UIDialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="w-120">
+			<DialogContent className="w-full max-w-120!">
 				<DialogHeader>
 					<DialogTitle className="text-secondary">{title}</DialogTitle>
 				</DialogHeader>
