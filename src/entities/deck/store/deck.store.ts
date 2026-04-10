@@ -54,6 +54,7 @@ export const createDecksStore = (deckService: DeckService) => {
 	const updateDeck = action(async (deck: UpdateDeckPayload) => {
 		console.log({ deck });
 		const updatedDeck = await deckService.updateDeck(deck);
+
 		decksResource.data.set((prev) =>
 			prev.map((d) => (d.id === deck.id ? updatedDeck : d)),
 		);

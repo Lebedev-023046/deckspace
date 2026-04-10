@@ -4,11 +4,11 @@ import type { Atom } from "@reatom/core";
 export interface Deck {
 	id: string;
 	title: Atom<string>;
-	description: string;
-	isPublic: boolean;
-	coverImageUrl: string;
+	description: Atom<string>;
+	isPublic: Atom<boolean>;
+	coverImageUrl: Atom<string>;
 	totalCards: number;
 	ownerId: string;
 	owner: { id: string; name: string };
-	deckTags: DeckTag[];
+	deckTags: Atom<DeckTag[]>;
 }

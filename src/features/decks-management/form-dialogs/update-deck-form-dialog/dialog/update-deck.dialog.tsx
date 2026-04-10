@@ -13,32 +13,43 @@ interface UpdateDeckModalProps {
 }
 
 export const UpdateDeckModal = NiceModal.create(
-	({ updateAction, deck }: UpdateDeckModalProps) => {
-		const modal = useModal();
-		const { form, handleFormSubmit } = useUpdateDeckForm({
-			updateAction,
-			deck,
-		});
-
-		const handleClose = () => {
-			modal.remove();
-			form.reset();
-		};
-
+	(props: UpdateDeckModalProps) => {
 		return (
-			<Dialog
-				title="Edit Deck"
-				actionText="Edit"
-				open={modal.visible}
-				isLoading={!updateAction.ready()}
-				onOpenChange={(open) => {
-					if (!open) modal.hide();
-				}}
-				onOk={handleFormSubmit}
-				onCancel={handleClose}
-			>
-				<DeckForm form={form} />
-			</Dialog>
+			<UpdateDeckModalInner
+				key={props.deck.id}
+				updateAction={props.updateAction}
+				deck={props.deck}
+			/>
 		);
 	},
 );
+
+const UpdateDeckModalInner = ({ updateAction, deck }: UpdateDeckModalProps) => {
+	const modal = useModal();
+
+	const { form, handleFormSubmit } = useUpdateDeckForm({
+		updateAction,
+		deck,
+	});
+
+	const handleClose = () => {
+		modal.remove();
+		form.reset();
+	};
+
+	return (
+		<Dialog
+			title="Edit Deck"
+			actionText="Edit"
+			open={modal.visible}
+			isLoading={!updateAction.ready()}
+			onOpenChange={(open) => {
+				if (!open) modal.hide();
+			}}
+			onOk={handleFormSubmit}
+			onCancel={handleClose}
+		>
+			<DeckForm form={form} />
+		</Dialog>
+	);
+};

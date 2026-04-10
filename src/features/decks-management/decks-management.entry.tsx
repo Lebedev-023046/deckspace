@@ -45,20 +45,20 @@ export const DecksManagemenFeture = reatomComponent(() => {
 				renderItem={(deck) => (
 					<DeckCard
 						key={deck.id}
-						deckBGImage={deck.coverImageUrl}
+						deckBGImage={deck.coverImageUrl()}
 						title={deck.title()}
 						// isFavorite={false}
-						isPublic={deck.isPublic}
-						tags={deck.deckTags}
+						isPublic={deck.isPublic()}
+						tags={deck.deckTags()}
 						cardsCount={deck.totalCards}
 						// progress={0}
 						toggleVisibilitySlot={
 							<Button variant="ghost" onClick={() => toggleVisibility(deck.id)}>
-								{deck.isPublic ? "Public" : "Private"}
+								{deck.isPublic() ? "Public" : "Private"}
 							</Button>
 						}
 						actions={
-							<div>
+							<>
 								<Button
 									variant="ghost"
 									onClick={() =>
@@ -76,7 +76,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 								>
 									Delete
 								</Button>
-							</div>
+							</>
 						}
 					/>
 				)}

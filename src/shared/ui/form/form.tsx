@@ -10,7 +10,6 @@ interface FormProps<
 	TContext = any,
 	TTransformedValues = TFieldsValue,
 > {
-	id?: string;
 	form: UseFormReturn<TFieldsValue, TContext, TTransformedValues>;
 	className?: string;
 	children: (
@@ -33,7 +32,11 @@ export function Form<
 		<FormProvider {...form}>
 			<form
 				className={cn("flex flex-col gap-5", className)}
-				onSubmit={onSubmit ? form.handleSubmit(onSubmit) : undefined}
+				onSubmit={
+					onSubmit
+						? form.handleSubmit(onSubmit, (errors) => console.error(errors))
+						: undefined
+				}
 			>
 				{children(form)}
 			</form>

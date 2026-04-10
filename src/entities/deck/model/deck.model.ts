@@ -13,16 +13,18 @@ export class DeckModel {
 		return {
 			id: dto.id,
 			title: atom(dto.title),
-			description: dto.description,
-			isPublic: dto.isPublic,
-			coverImageUrl: dto.coverImageUrl,
+			description: atom(dto.description),
+			isPublic: atom(dto.isPublic),
+			coverImageUrl: atom(dto.coverImageUrl),
 			totalCards: dto.totalCards,
 			ownerId: dto.ownerId,
 			owner: dto.owner,
-			deckTags: dto.deckTags.map((tagInfo) => ({
-				id: tagInfo.tag.id,
-				name: tagInfo.tag.name,
-			})),
+			deckTags: atom(
+				dto.deckTags.map((tagInfo) => ({
+					id: tagInfo.tag.id,
+					name: tagInfo.tag.name,
+				})),
+			),
 		};
 	}
 

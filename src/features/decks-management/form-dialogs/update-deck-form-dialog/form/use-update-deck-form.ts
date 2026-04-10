@@ -13,22 +13,20 @@ interface Props {
 export const useUpdateDeckForm = ({ updateAction, deck }: Props) => {
 	const modal = useModal();
 
-	console.log({ deck });
+	// console.log({ deck });
 
 	const { form, handleSubmit } = useDeckForm({
 		defaultValues: {
 			title: deck.title(),
-			description: deck.description,
-			isPublic: deck.isPublic,
-			tagIds: deck.deckTags.map((tag) => tag.id),
-			coverImageUrl: deck.coverImageUrl,
+			description: deck.description(),
+			isPublic: deck.isPublic(),
+			tagIds: deck.deckTags().map((tag) => tag.id),
+			coverImageUrl: deck.coverImageUrl(),
 		},
 		schema: deckSchema,
 	});
 
 	const onSubmit = async (values: DeckFormSchema) => {
-		if (!form.formState.isDirty) return;
-
 		await updateAction({ ...values, id: deck.id });
 		form.reset();
 		modal.remove();

@@ -23,22 +23,15 @@ export function DeckCard({
 	title = "Frontend Interview Questions",
 	// isFavorite = false,
 	isPublic = false,
-	tags = [
-		{
-			name: "React",
-			id: "1",
-		},
-		{
-			name: "TypeScript",
-			id: "2",
-		},
-	],
+	tags,
 	cardsCount = 128,
 	// progress = 76,
 	toggleVisibilitySlot = null,
 	actions = null,
 }: DeckCardProps) {
 	const visibilitySlot = getVisibilitySlot(isPublic);
+
+	console.log("RENDER");
 
 	return (
 		<div className="rounded-2xl overflow-hidden p-4 border bg-accent">
