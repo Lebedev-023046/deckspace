@@ -1,0 +1,28 @@
+import { cn } from "@/shared/lib/utils";
+import { List } from "@/shared/ui/components/list";
+import { type ComponentProps, type ReactNode } from "react";
+import type { Deck } from "../../model/deck.types";
+
+type DeckListProps = {
+	decks: Deck[];
+	renderDeck: (deck: Deck) => ReactNode;
+} & ComponentProps<"ul">;
+
+export const DeckList = ({
+	decks,
+	renderDeck,
+	className,
+	...props
+}: DeckListProps) => {
+	return (
+		<List
+			data={decks}
+			renderItem={renderDeck}
+			className={cn(
+				"container grid gap-6 md:grid-cols-2 xl:grid-cols-3",
+				className,
+			)}
+			{...props}
+		/>
+	);
+};

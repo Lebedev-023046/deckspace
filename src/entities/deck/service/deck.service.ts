@@ -1,3 +1,4 @@
+import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
 import { DeckModel } from "../model/deck.model";
 import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
@@ -19,45 +20,53 @@ export class DeckService {
 	}
 
 	async getDecks(params: DecksQueryParams): Promise<Deck[]> {
-		const { data } = await this.deckRepository.getDecks({
-			config: {
-				params: {
-					...params,
+		return withErrorHandling(async () => {
+			const { data } = await this.deckRepository.getDecks({
+				config: {
+					params: {
+						...params,
+					},
 				},
-			},
-		});
+			});
 
-		return DeckModel.fromManyDecksDTO(data.items);
+			return DeckModel.fromManyDecksDTO(data.items);
+		});
 	}
 
 	async createDeck(deck: CreateDeckPayload): Promise<Deck> {
-		const { data } = await this.deckRepository.createDeck({
-			params: {
-				...deck,
-			},
-		});
+		return withErrorHandling(async () => {
+			const { data } = await this.deckRepository.createDeck({
+				params: {
+					...deck,
+				},
+			});
 
-		return DeckModel.fromOneDeckDTO(data);
+			return DeckModel.fromOneDeckDTO(data);
+		});
 	}
 
 	async updateDeck(deck: UpdateDeckPayload): Promise<Deck> {
-		const { data } = await this.deckRepository.updateDeck({
-			params: {
-				...deck,
-			},
-		});
+		return withErrorHandling(async () => {
+			const { data } = await this.deckRepository.updateDeck({
+				params: {
+					...deck,
+				},
+			});
 
-		return DeckModel.fromOneDeckDTO(data);
+			return DeckModel.fromOneDeckDTO(data);
+		});
 	}
 
 	async deleteDeck(id: string): Promise<{ id: string }> {
-		const { data } = await this.deckRepository.deleteDeck({
-			params: {
-				id,
-			},
-		});
+		return withErrorHandling(async () => {
+			const { data } = await this.deckRepository.deleteDeck({
+				params: {
+					id,
+				},
+			});
 
-		return data;
+			return data;
+		});
 	}
 }
 

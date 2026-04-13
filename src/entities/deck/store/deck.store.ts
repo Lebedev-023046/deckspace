@@ -52,7 +52,6 @@ export const createDecksStore = (deckService: DeckService) => {
 	}).extend(withAsync());
 
 	const updateDeck = action(async (deck: UpdateDeckPayload) => {
-		console.log({ deck });
 		const updatedDeck = await deckService.updateDeck(deck);
 
 		decksResource.data.set((prev) =>

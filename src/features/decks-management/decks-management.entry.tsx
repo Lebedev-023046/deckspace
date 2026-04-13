@@ -1,7 +1,10 @@
 import { useDecksStore } from "@/entities/deck/store/deck.provider";
-import { DeckCard } from "@/entities/deck/ui/deck-card";
+import { DeckCard } from "@/entities/deck/ui/card/deck-card";
+import { DeckList } from "@/entities/deck/ui/list/deck-list";
+import { DeckListLoading } from "@/entities/deck/ui/list/deck-list.loading";
 import { Button } from "@/shared/ui/base-components/button";
-import { List } from "@/shared/ui/components/list";
+import { AsyncWrapper } from "@/shared/ui/components/async-wrapper";
+import { ErrorAlert } from "@/shared/ui/components/errors/error-alert";
 import NiceModal from "@ebay/nice-modal-react";
 import { reatomComponent } from "@reatom/react";
 import { FilterSection } from "./components/filters/filter.section";
@@ -39,48 +42,66 @@ export const DecksManagemenFeture = reatomComponent(() => {
 				/>
 			}
 		>
-			<List
-				className="container grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+			<AsyncWrapper
 				data={decksResource.data()}
-				renderItem={(deck) => (
-					<DeckCard
-						key={deck.id}
-						deckBGImage={deck.coverImageUrl()}
-						title={deck.title()}
-						// isFavorite={false}
-						isPublic={deck.isPublic()}
-						tags={deck.deckTags()}
-						cardsCount={deck.totalCards}
-						// progress={0}
-						toggleVisibilitySlot={
-							<Button variant="ghost" onClick={() => toggleVisibility(deck.id)}>
-								{deck.isPublic() ? "Public" : "Private"}
-							</Button>
-						}
-						actions={
-							<>
-								<Button
-									variant="ghost"
-									onClick={() =>
-										NiceModal.show(UpdateDeckModal, {
-											updateAction: updateDeck,
-											deck,
-										})
-									}
-								>
-									Edit
-								</Button>
-								<Button
-									variant="destructive"
-									onClick={() => deleteDeck(deck.id)}
-								>
-									Delete
-								</Button>
-							</>
+				isLoading={!decksResource.ready()}
+				loadingSlot={<DeckListLoading />}
+				isError={!!decksResource.error()}
+				errorSlot={
+					<ErrorAlert
+						errorMessage={
+							decksResource.error()?.message ?? "Something went wrong"
 						}
 					/>
+				}
+			>
+				{(decks) => (
+					<DeckList
+						decks={decks}
+						renderDeck={(deck) => (
+							<DeckCard
+								deckBGImage={deck.coverImageUrl}
+								title={deck.title}
+								description={deck.description}
+								// isFavorite={false}
+								isPublic={deck.isPublic}
+								tags={deck.deckTags}
+								cardsCount={deck.totalCards}
+								// progress={0}
+								toggleVisibilitySlot={
+									<Button
+										variant="ghost"
+										onClick={() => toggleVisibility(deck.id)}
+									>
+										{deck.isPublic ? "Public" : "Private"}
+									</Button>
+								}
+								actions={
+									<>
+										<Button
+											variant="ghost"
+											onClick={() =>
+												NiceModal.show(UpdateDeckModal, {
+													updateAction: updateDeck,
+													deck,
+												})
+											}
+										>
+											Edit
+										</Button>
+										<Button
+											variant="destructive"
+											onClick={() => deleteDeck(deck.id)}
+										>
+											Delete
+										</Button>
+									</>
+								}
+							/>
+						)}
+					/>
 				)}
-			/>
+			</AsyncWrapper>
 		</DecksManagementLayout>
 	);
 });

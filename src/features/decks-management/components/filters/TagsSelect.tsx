@@ -10,6 +10,7 @@ export const TagsSelect = reatomComponent(() => {
 
 	return (
 		<Select
+			placeholder="Select tags"
 			isMulti
 			isLoading={!tagsResource.ready()}
 			options={DeckTagModel.getTagsOptions(tagsResource.data())}

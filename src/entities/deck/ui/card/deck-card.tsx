@@ -1,17 +1,14 @@
+import type { DeckTag } from "@/entities/deck-tag/model/deck-tag.types";
 import { Badge } from "@/shared/ui/base-components/badge";
 import { Typography } from "@/shared/ui/components/typography";
-
-type Tag = {
-	name: string;
-	id: string;
-};
 
 interface DeckCardProps {
 	deckBGImage?: string;
 	title: string;
+	description?: string;
 	// isFavorite?: boolean;
 	isPublic?: boolean;
-	tags: Tag[];
+	tags: DeckTag[];
 	cardsCount: number;
 	// progress: number;
 	toggleVisibilitySlot?: React.ReactNode;
@@ -21,6 +18,7 @@ interface DeckCardProps {
 export function DeckCard({
 	deckBGImage,
 	title = "Frontend Interview Questions",
+	description = "",
 	// isFavorite = false,
 	isPublic = false,
 	tags,
@@ -31,20 +29,22 @@ export function DeckCard({
 }: DeckCardProps) {
 	const visibilitySlot = getVisibilitySlot(isPublic);
 
-	console.log("RENDER");
-
 	return (
-		<div className="rounded-2xl overflow-hidden p-4 border bg-accent">
-			<img src={deckBGImage} alt="deck-bg-image" />
+		<div className="flex flex-col h-full gap-2 rounded-2xl overflow-hidden p-4 border bg-accent">
+			<div className="w-full flex-[0_1_auto] overflow-hidden rounded-xl">
+				<img
+					src={deckBGImage}
+					alt="deck-bg-image"
+					className="w-full h-full object-cover max-h-55"
+				/>
+			</div>
 
-			<div className="flex flex-col gap-2 mt-2">
+			<div className="flex flex-col flex-1 gap-2 mt-2">
 				<Typography as="h2" className="text-2xl">
 					{title}
 				</Typography>
 
-				<Typography variant="description">
-					A collection of curated prompts for frontend interview prep.
-				</Typography>
+				<Typography variant="description">{description}</Typography>
 				<div className="flex gap-2 flex-wrap">
 					{tags.map((tag) => (
 						<Badge variant="outline" key={tag.id}>
@@ -68,7 +68,7 @@ export function DeckCard({
 						barClassName="bg-secondary"
 					/>
 				</div>*/}
-				<div className="flex justify-between gap-4 mt-2">
+				<div className="flex justify-between gap-4 mt-auto">
 					<Typography variant="description">
 						Visibility Toggle: {toggleVisibilitySlot}
 					</Typography>

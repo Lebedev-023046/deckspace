@@ -13,6 +13,7 @@ type DialogProps = {
 	title: string;
 	children: ReactNode;
 	open: boolean;
+	isError?: boolean;
 	isLoading?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	actionText?: string;

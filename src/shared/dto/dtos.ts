@@ -185,11 +185,28 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get decks with scope, favorites and filters */
+        /** Get decks with filters */
         get: operations["getDecks"];
         put?: never;
         /** Create a new deck */
         post: operations["createDeck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/decks/favorites/ids": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get ids of decks favorited by the current user */
+        get: operations["getFavoriteDeckIds"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -222,14 +239,31 @@ export interface paths {
         };
         /** Get a deck by ID */
         get: operations["getDeckById"];
-        put?: never;
+        /** Update an existing deck */
+        put: operations["updateDeck"];
         post?: never;
         /** Delete a deck by ID */
         delete: operations["deleteDeck"];
         options?: never;
         head?: never;
-        /** Update an existing deck */
-        patch: operations["updateDeck"];
+        patch?: never;
+        trace?: never;
+    };
+    "/decks/{id}/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Toggle deck visibility between private and public */
+        patch: operations["toggleDeckVisibility"];
         trace?: never;
     };
     "/decks/{id}/favorite": {
@@ -285,7 +319,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/tags": {
+    "/decks-tags": {
         parameters: {
             query?: never;
             header?: never;
@@ -303,7 +337,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/tags/{id}": {
+    "/decks-tags/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -468,6 +502,52 @@ export interface components {
              */
             role: "USER" | "ADMIN";
         };
+        CardOptionDto: {
+            /** @example option-id */
+            id: string;
+            /** @example useState */
+            text: string;
+            /** @example true */
+            isCorrect: boolean;
+            /** @example 2026-04-08T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-08T10:00:00.000Z */
+            updatedAt: string;
+        };
+        CardResponseDto: {
+            /** @example card-id */
+            id: string;
+            /** @example What hook stores local state in React? */
+            question: string;
+            /**
+             * @example SINGLE_CHOICE
+             * @enum {string}
+             */
+            type: "SINGLE_CHOICE" | "MULTI_CHOICE" | "INFO";
+            /** @example State is stored with useState */
+            answer?: Record<string, never> | null;
+            /** @example deck-id */
+            deckId: string;
+            /** @example 2026-04-08T10:00:00.000Z */
+            createdAt: string;
+            /** @example 2026-04-08T10:00:00.000Z */
+            updatedAt: string;
+            options: components["schemas"]["CardOptionDto"][];
+        };
+        PaginationMetaDto: {
+            /** @example 25 */
+            total: number;
+            /** @example 1 */
+            page: number;
+            /** @example 10 */
+            limit: number;
+            /** @example 3 */
+            lastPage: number;
+        };
+        PaginatedCardsDto: {
+            items: components["schemas"]["CardResponseDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
+        };
         CreateOptionDto: Record<string, never>;
         CreateCardDto: {
             deckId: string;
@@ -487,12 +567,6 @@ export interface components {
             ids: string[];
         };
         UpdateCardDto: Record<string, never>;
-        ApiResponseDto: {
-            success: boolean;
-            message?: string;
-            error?: string;
-            statusCode: number;
-        };
         DeckOwnerDto: {
             /** @example user-id */
             id: string;
@@ -537,6 +611,10 @@ export interface components {
             updatedAt: string;
             owner: components["schemas"]["DeckOwnerDto"];
             deckTags: components["schemas"]["DeckTagRelationDto"][];
+        };
+        PaginatedDeckDto: {
+            items: components["schemas"]["DeckSummaryDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
         };
         DeckOptionDto: {
             /** @example option-id */
@@ -596,17 +674,6 @@ export interface components {
             owner: components["schemas"]["DeckOwnerDto"];
             deckTags: components["schemas"]["DeckTagRelationDto"][];
             cards: components["schemas"]["DeckCardDto"][];
-        };
-        PaginatedDeckDto: {
-            items: components["schemas"]["DeckSummaryDto"][];
-            /** @example 25 */
-            total: number;
-            /** @example 1 */
-            page: number;
-            /** @example 10 */
-            limit: number;
-            /** @example 3 */
-            lastPage: number;
         };
         CreateDeckDto: {
             /**
@@ -689,6 +756,16 @@ export interface components {
              *     ]
              */
             answers?: string[];
+        };
+        TagResponseDto: {
+            /** @example tag-id */
+            id: string;
+            /** @example React */
+            name: string;
+        };
+        PaginatedTagsDto: {
+            items: components["schemas"]["TagResponseDto"][];
+            meta: components["schemas"]["PaginationMetaDto"];
         };
         CreateTagDto: {
             /** @example React */
@@ -820,7 +897,7 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Logged out successfully */
-            200: {
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -849,9 +926,9 @@ export interface operations {
     getCards: {
         parameters: {
             query?: {
-                deckId?: string;
                 page?: number;
                 limit?: number;
+                deckId?: string;
                 query?: string;
                 type?: "SINGLE_CHOICE" | "MULTI_CHOICE" | "INFO";
                 sortBy?: "createdAt" | "updatedAt" | "question" | "type";
@@ -868,7 +945,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PaginatedCardsDto"];
+                };
             };
         };
     };
@@ -890,7 +969,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CardResponseDto"];
+                };
             };
         };
     };
@@ -932,7 +1013,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CardResponseDto"];
+                };
             };
         };
     };
@@ -976,7 +1059,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CardResponseDto"];
+                };
             };
         };
     };
@@ -998,7 +1083,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["CardResponseDto"][];
+                };
             };
         };
     };
@@ -1027,18 +1114,14 @@ export interface operations {
     getDecks: {
         parameters: {
             query?: {
-                /** @description `public` returns public decks, `mine` returns current user decks */
-                scope?: "public" | "mine";
                 page?: number;
                 limit?: number;
                 search?: string;
                 /** @description Filter by tag ids. Supports repeated query params: `?tagIds=tag-1&tagIds=tag-2` */
                 tagIds?: string[];
                 sortBy?: "last_updated" | "newest" | "oldest";
-                /** @description For `scope=mine`: `public`, `private`, or `all`. For `scope=public`, only public decks are returned */
-                visibility?: "public" | "private" | "all";
-                /** @description When true, limits results to decks favorited by current user */
-                favorite?: boolean;
+                /** @description `public` returns public decks, `private` returns current user private decks, `all` returns all current user decks */
+                visibility?: "all" | "private" | "public";
             };
             header?: never;
             path?: never;
@@ -1052,9 +1135,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ApiResponseDto"] & {
-                        data?: components["schemas"]["PaginatedDeckDto"];
-                    };
+                    "application/json": components["schemas"]["PaginatedDeckDto"];
                 };
             };
         };
@@ -1078,9 +1159,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ApiResponseDto"] & {
-                        data?: components["schemas"]["DeckSummaryDto"];
-                    };
+                    "application/json": components["schemas"]["DeckSummaryDto"];
+                };
+            };
+        };
+    };
+    getFavoriteDeckIds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of favorite deck ids */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
                 };
             };
         };
@@ -1123,33 +1222,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ApiResponseDto"] & {
-                        data?: components["schemas"]["DeckDetailDto"];
-                    };
+                    "application/json": components["schemas"]["DeckDetailDto"];
                 };
             };
             /** @description Deck not found */
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    deleteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Deck deleted successfully */
-            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1178,9 +1255,49 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ApiResponseDto"] & {
-                        data?: components["schemas"]["DeckSummaryDto"];
-                    };
+                    "application/json": components["schemas"]["DeckSummaryDto"];
+                };
+            };
+        };
+    };
+    deleteDeck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deck deleted successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    toggleDeckVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deck visibility toggled successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeckSummaryDto"];
                 };
             };
         };
@@ -1259,7 +1376,7 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Progress reset successfully */
-            200: {
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1309,7 +1426,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["PaginatedTagsDto"];
+                };
             };
         };
     };
@@ -1331,7 +1450,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["TagResponseDto"];
+                };
             };
         };
     };
@@ -1351,7 +1472,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["TagResponseDto"];
+                };
             };
         };
     };
@@ -1375,7 +1498,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["TagResponseDto"];
+                };
             };
         };
     };

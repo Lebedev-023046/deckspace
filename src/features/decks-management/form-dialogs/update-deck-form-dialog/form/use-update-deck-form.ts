@@ -17,11 +17,11 @@ export const useUpdateDeckForm = ({ updateAction, deck }: Props) => {
 
 	const { form, handleSubmit } = useDeckForm({
 		defaultValues: {
-			title: deck.title(),
-			description: deck.description(),
-			isPublic: deck.isPublic(),
-			tagIds: deck.deckTags().map((tag) => tag.id),
-			coverImageUrl: deck.coverImageUrl(),
+			title: deck.title,
+			description: deck.description,
+			isPublic: deck.isPublic,
+			tagIds: deck.deckTags.map((tag) => tag.id),
+			coverImageUrl: deck.coverImageUrl,
 		},
 		schema: deckSchema,
 	});

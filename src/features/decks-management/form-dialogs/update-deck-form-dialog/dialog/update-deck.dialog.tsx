@@ -37,11 +37,14 @@ const UpdateDeckModalInner = ({ updateAction, deck }: UpdateDeckModalProps) => {
 		form.reset();
 	};
 
+	console.log({ error: updateAction.error() });
+
 	return (
 		<Dialog
 			title="Edit Deck"
 			actionText="Edit"
 			open={modal.visible}
+			isError={updateAction.error()}
 			isLoading={!updateAction.ready()}
 			onOpenChange={(open) => {
 				if (!open) modal.hide();
