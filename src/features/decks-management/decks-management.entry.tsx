@@ -13,11 +13,13 @@ import { CreateDeckModal } from "./form-dialogs/create-deck-form-dialog/dialog/c
 import { UpdateDeckModal } from "./form-dialogs/update-deck-form-dialog/dialog/update-deck.dialog";
 
 export const DecksManagemenFeture = reatomComponent(() => {
-	const toggleVisibility = (deckId: string) => {
-		console.log({ deckId });
-	};
-
-	const { decksResource, createDeck, updateDeck, deleteDeck } = useDecksStore();
+	const {
+		decksResource,
+		createDeck,
+		updateDeck,
+		toggleDeckVisibility,
+		deleteDeck,
+	} = useDecksStore();
 
 	return (
 		<DecksManagementLayout
@@ -68,14 +70,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 								tags={deck.deckTags}
 								cardsCount={deck.totalCards}
 								// progress={0}
-								toggleVisibilitySlot={
-									<Button
-										variant="ghost"
-										onClick={() => toggleVisibility(deck.id)}
-									>
-										{deck.isPublic ? "Public" : "Private"}
-									</Button>
-								}
+								onToggleVisibility={() => toggleDeckVisibility(deck.id)}
 								actions={
 									<>
 										<Button

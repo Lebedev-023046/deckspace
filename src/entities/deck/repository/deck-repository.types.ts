@@ -18,9 +18,15 @@ export interface DeckRepository {
 		requestConfig?: RequestConfig,
 	): ApiResponseWithMeta<DeckDTO[]>;
 	// getDeckById(requestConfig: RequestConfig<{ id: string }>): Promise<deckDTO>;
+
 	createDeck(
 		requestConfig?: RequestConfig<CreateDeckPayload>,
 	): ApiResponse<DeckDTO>;
+
+	toggleDeckVisibility(
+		requestConfig?: RequestConfig<{ id: string }>,
+	): ApiResponse<DeckDTO>;
+
 	updateDeck(
 		requestConfig?: RequestConfig<UpdateDeckPayload>,
 	): ApiResponse<DeckDTO>;

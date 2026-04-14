@@ -43,6 +43,17 @@ export class DeckApi implements DeckRepository {
 		return httpClient.put(`${ENDPOINT}/${id}`, rest, config);
 	}
 
+	async toggleDeckVisibility({
+		params,
+		config,
+	}: RequestConfig<{ id: string }>): ApiResponse<DeckDTO> {
+		return httpClient.patch(
+			`${ENDPOINT}/${params?.id}/visibility`,
+			params,
+			config,
+		);
+	}
+
 	async deleteDeck({
 		params,
 	}: RequestConfig<{ id: string }>): ApiResponse<{ id: string }> {

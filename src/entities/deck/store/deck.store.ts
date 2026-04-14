@@ -5,6 +5,7 @@ import {
 	sleep,
 	withAsync,
 	withAsyncData,
+	withTransaction,
 	wrap,
 } from "@reatom/core";
 import type { SortByFilter, VisibilityFilter } from "../model/deck.model";
@@ -59,12 +60,30 @@ export const createDecksStore = (deckService: DeckService) => {
 		);
 	}).extend(withAsync());
 
+	const toggleDeckVisibility = action(async (id: string) => {
+		const updatedDeck = await wrap(
+			deckService.toggleDeckVisibility(decksResource.data(), id),
+		);
+		const deckToUpdate = decksResource.data().find((deck) => deck.id === id);
+
+		if (!deckToUpdate) return;
+
+		deckToUpdate.isPublic.set(updatedDeck.isPublic());
+	}).extend(withAsync(), withTransaction());
+
 	const deleteDeck = action(async (id: string) => {
 		await deckService.deleteDeck(id);
 		decksResource.data.set((prev) => prev.filter((deck) => deck.id !== id));
 	}).extend(withAsync());
 
-	return { filters, decksResource, createDeck, updateDeck, deleteDeck };
+	return {
+		filters,
+		decksResource,
+		createDeck,
+		updateDeck,
+		toggleDeckVisibility,
+		deleteDeck,
+	};
 };
 
 export type DecksStore = ReturnType<typeof createDecksStore>;

@@ -19,7 +19,7 @@ export const useUpdateDeckForm = ({ updateAction, deck }: Props) => {
 		defaultValues: {
 			title: deck.title,
 			description: deck.description,
-			isPublic: deck.isPublic,
+			isPublic: deck.isPublic(),
 			tagIds: deck.deckTags.map((tag) => tag.id),
 			coverImageUrl: deck.coverImageUrl,
 		},

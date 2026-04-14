@@ -1,3 +1,4 @@
+import { atom, withRollback } from "@reatom/core";
 import type { DeckDTO } from "../repository/deck.types";
 import type { Deck } from "./deck.types";
 
@@ -13,7 +14,7 @@ export class DeckModel {
 			id: dto.id,
 			title: dto.title,
 			description: dto.description,
-			isPublic: dto.isPublic,
+			isPublic: atom(dto.isPublic).extend(withRollback()),
 			coverImageUrl: dto.coverImageUrl,
 			totalCards: dto.totalCards,
 			ownerId: dto.ownerId,
@@ -23,6 +24,17 @@ export class DeckModel {
 				name: tagInfo.tag.name,
 			})),
 		};
+	}
+
+	static toggleDeckVisibility(decks: Deck[], id: string): Deck {
+		const target = decks.find((deck) => deck.id === id);
+
+		if (!target) {
+			throw new Error(`Deck with id ${id} not found`);
+		}
+
+		target.isPublic.set((prev) => !prev);
+		return target;
 	}
 
 	static fromManyDecksDTO(dto: DeckDTO[]): Deck[] {

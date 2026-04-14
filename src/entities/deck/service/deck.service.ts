@@ -1,4 +1,5 @@
 import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
+import { wrap } from "@reatom/core";
 import { DeckModel } from "../model/deck.model";
 import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
@@ -52,6 +53,22 @@ export class DeckService {
 					...deck,
 				},
 			});
+
+			return DeckModel.fromOneDeckDTO(data);
+		});
+	}
+
+	async toggleDeckVisibility(decks: Deck[], id: string): Promise<Deck> {
+		DeckModel.toggleDeckVisibility(decks, id);
+
+		return withErrorHandling(async () => {
+			const { data } = await wrap(
+				this.deckRepository.toggleDeckVisibility({
+					params: {
+						id,
+					},
+				}),
+			);
 
 			return DeckModel.fromOneDeckDTO(data);
 		});
