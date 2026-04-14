@@ -7,6 +7,7 @@ import { AsyncWrapper } from "@/shared/ui/components/async-wrapper";
 import { ErrorAlert } from "@/shared/ui/components/errors/error-alert";
 import NiceModal from "@ebay/nice-modal-react";
 import { reatomComponent } from "@reatom/react";
+import { FavoriteButton } from "./components/favorite-button/favorite.button";
 import { FilterSection } from "./components/filters/filter.section";
 import { DecksManagementLayout } from "./decks-management.layout";
 import { CreateDeckModal } from "./form-dialogs/create-deck-form-dialog/dialog/create-deck.dialog";
@@ -17,6 +18,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 		decksResource,
 		createDeck,
 		updateDeck,
+		toggleFavorite,
 		toggleDeckVisibility,
 		deleteDeck,
 	} = useDecksStore();
@@ -65,12 +67,17 @@ export const DecksManagemenFeture = reatomComponent(() => {
 								deckBGImage={deck.coverImageUrl}
 								title={deck.title}
 								description={deck.description}
-								// isFavorite={false}
 								isPublic={deck.isPublic}
 								tags={deck.deckTags}
 								cardsCount={deck.totalCards}
 								// progress={0}
 								onToggleVisibility={() => toggleDeckVisibility(deck.id)}
+								favoriteSlot={
+									<FavoriteButton
+										isFavorite={deck.isFavorite}
+										action={() => toggleFavorite(deck.id)}
+									/>
+								}
 								actions={
 									<>
 										<Button

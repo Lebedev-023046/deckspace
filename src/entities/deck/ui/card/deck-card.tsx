@@ -9,12 +9,12 @@ interface DeckCardProps {
 	deckBGImage?: string;
 	title: string;
 	description?: string;
-	// isFavorite?: boolean;
 	isPublic: Atom<boolean>;
 	tags: DeckTag[];
 	cardsCount: number;
 	// progress: number;
 	onToggleVisibility?: () => void;
+	favoriteSlot?: React.ReactNode;
 	actions?: React.ReactNode;
 }
 
@@ -23,28 +23,30 @@ export const DeckCard = reatomComponent(
 		deckBGImage,
 		title = "Frontend Interview Questions",
 		description = "",
-		// isFavorite = false,
 		isPublic,
 		tags,
 		cardsCount,
-		// progress = 76,
 		onToggleVisibility,
+		favoriteSlot,
 		actions = null,
 	}: DeckCardProps) => {
 		return (
 			<div className="flex flex-col h-full gap-2 rounded-2xl overflow-hidden p-4 border bg-accent">
-				<div className="w-full flex-[0_1_auto] overflow-hidden rounded-xl">
+				<div className=" relative w-full flex-[0_1_auto] overflow-hidden rounded-xl">
 					<img
 						src={deckBGImage}
 						alt="deck-bg-image"
-						className="w-full h-full object-cover max-h-55"
+						className="w-full h-full min-h-40 object-cover max-h-55"
 					/>
+					<div className="absolute top-4 right-4">{favoriteSlot}</div>
 				</div>
 
 				<div className="flex flex-col flex-1 gap-2 mt-2">
-					<Typography as="h2" className="text-2xl">
-						{title}
-					</Typography>
+					<div className="flex justify-between items-center gap-2">
+						<Typography as="h2" className="text-2xl">
+							{title}
+						</Typography>
+					</div>
 
 					<Typography variant="description">{description}</Typography>
 					<div className="flex gap-2 flex-wrap">

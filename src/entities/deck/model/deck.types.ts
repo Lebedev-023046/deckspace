@@ -6,6 +6,7 @@ export interface Deck {
 	title: string;
 	description: string;
 	isPublic: Atom<boolean>;
+	isFavorite: Atom<boolean>;
 	coverImageUrl: string;
 	totalCards: number;
 	ownerId: string;

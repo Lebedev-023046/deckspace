@@ -1,5 +1,5 @@
 import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
-import { wrap } from "@reatom/core";
+import { atom, withRollback, wrap } from "@reatom/core";
 import { DeckModel } from "../model/deck.model";
 import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
@@ -22,15 +22,33 @@ export class DeckService {
 
 	async getDecks(params: DecksQueryParams): Promise<Deck[]> {
 		return withErrorHandling(async () => {
-			const { data } = await this.deckRepository.getDecks({
-				config: {
-					params: {
-						...params,
-					},
-				},
-			});
+			const [{ data: decksData }, { data: favoriteDeckIds }] =
+				await Promise.all([
+					this.deckRepository.getDecks({
+						config: {
+							params: {
+								...params,
+							},
+						},
+					}),
+					this.deckRepository.getFavoriteDeckIds(),
+				]);
 
-			return DeckModel.fromManyDecksDTO(data.items);
+			return DeckModel.fromManyDecksDTO(decksData.items).map((deck) => {
+				return {
+					...deck,
+					isFavorite: atom(favoriteDeckIds.includes(deck.id)).extend(
+						withRollback(),
+					),
+				};
+			});
+		});
+	}
+
+	async getFavoriteDeckIds(): Promise<string[]> {
+		return withErrorHandling(async () => {
+			const { data } = await this.deckRepository.getFavoriteDeckIds();
+			return data;
 		});
 	}
 
@@ -58,14 +76,30 @@ export class DeckService {
 		});
 	}
 
+	async toggleFavorite(decks: Deck[], id: string): Promise<void> {
+		const target = DeckModel.toggleFavoriteStatus(decks, id);
+
+		return withErrorHandling(async () => {
+			await wrap(
+				this.deckRepository.patchDeck({
+					params: {
+						id,
+						isFavorite: target.isFavorite(),
+					},
+				}),
+			);
+		});
+	}
+
 	async toggleDeckVisibility(decks: Deck[], id: string): Promise<Deck> {
-		DeckModel.toggleDeckVisibility(decks, id);
+		const target = DeckModel.toggleDeckVisibility(decks, id);
 
 		return withErrorHandling(async () => {
 			const { data } = await wrap(
-				this.deckRepository.toggleDeckVisibility({
+				this.deckRepository.patchDeck({
 					params: {
 						id,
+						isPublic: target.isPublic(),
 					},
 				}),
 			);

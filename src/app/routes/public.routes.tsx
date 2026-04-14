@@ -1,8 +1,6 @@
 import { deckService } from "@/entities/deck/service/deck.service";
 import { DecksStoreProvider } from "@/entities/deck/store/deck.provider";
-import { ExploreDecksPage } from "@/pages/explore-decks-page/explore-decks.page";
-import { FavoriteDecksPage } from "@/pages/favorite-decks-page/favorite-decks.page";
-import { MyDecksPage } from "@/pages/my-decks-page/my-decks.page";
+import { DecksPage } from "@/pages/decks-page/decks.page";
 import { ROUTES } from "@/shared/routes";
 import type { RouteObject } from "react-router-dom";
 import { BaseLayout } from "../base-layout";
@@ -14,10 +12,6 @@ export const publicRoutes: RouteObject[] = [
 				<BaseLayout />
 			</DecksStoreProvider>
 		),
-		children: [
-			{ path: ROUTES.MY_DESKS.path, element: <MyDecksPage /> },
-			{ path: ROUTES.EXPLORE_DECKS.path, element: <ExploreDecksPage /> },
-			{ path: ROUTES.FAVORITE_DECKS.path, element: <FavoriteDecksPage /> },
-		],
+		children: [{ path: ROUTES.MY_DESKS.path, element: <DecksPage /> }],
 	},
 ];

@@ -1,8 +1,8 @@
 import { DecksManagemenFeture } from "@/features/decks-management/decks-management.entry";
 import { ErrorBoundary } from "react-error-boundary";
-import { DecksManagementErrorPage } from "./my-decks.error-page";
+import { DecksManagementErrorPage } from "./decks.error-page";
 
-export function MyDecksPage() {
+export function DecksPage() {
 	return (
 		<ErrorBoundary fallback={<DecksManagementErrorPage />}>
 			<DecksManagemenFeture />

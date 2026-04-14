@@ -21,9 +21,9 @@ export class DeckApi implements DeckRepository {
 		return httpClient.get(ENDPOINT, requestConfig?.config);
 	}
 
-	async getFavoriteDecks(
+	async getFavoriteDeckIds(
 		requestConfig?: RequestConfig<DecksQueryParams>,
-	): ApiResponseWithMeta<DeckDTO[]> {
+	): ApiResponse<string[]> {
 		return httpClient.get(`${ENDPOINT}/favorites/ids`, requestConfig?.config);
 	}
 
@@ -43,15 +43,12 @@ export class DeckApi implements DeckRepository {
 		return httpClient.put(`${ENDPOINT}/${id}`, rest, config);
 	}
 
-	async toggleDeckVisibility({
+	async patchDeck({
 		params,
 		config,
 	}: RequestConfig<{ id: string }>): ApiResponse<DeckDTO> {
-		return httpClient.patch(
-			`${ENDPOINT}/${params?.id}/visibility`,
-			params,
-			config,
-		);
+		const { id, ...rest } = params;
+		return httpClient.patch(`${ENDPOINT}/${id}`, rest, config);
 	}
 
 	async deleteDeck({

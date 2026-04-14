@@ -8,5 +8,8 @@ export type CreateDeckPayload = components["schemas"]["CreateDeckDto"] & {
 export type UpdateDeckPayload = components["schemas"]["UpdateDeckDto"] & {
 	id: string;
 };
+export type PatchDeckPayload = components["schemas"]["PatchDeckDto"] & {
+	id: string;
+};
 
 export type DecksQueryParams = operations["getDecks"]["parameters"]["query"];

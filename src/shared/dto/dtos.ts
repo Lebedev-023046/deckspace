@@ -246,42 +246,8 @@ export interface paths {
         delete: operations["deleteDeck"];
         options?: never;
         head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/decks/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Toggle deck visibility between private and public */
-        patch: operations["toggleDeckVisibility"];
-        trace?: never;
-    };
-    "/decks/{id}/favorite": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Add deck to favorites */
-        put: operations["favoriteDeck"];
-        post?: never;
-        /** Remove deck from favorites */
-        delete: operations["unfavoriteDeck"];
-        options?: never;
-        head?: never;
-        patch?: never;
+        /** Partially update a deck */
+        patch: operations["patchDeck"];
         trace?: never;
     };
     "/decks/{deckId}/progress": {
@@ -706,20 +672,41 @@ export interface components {
              */
             coverImageUrl?: string;
         };
-        UpdateDeckDto: {
+        PatchDeckDto: {
             /**
              * @description Deck title shown to users
              * @example Frontend Interview Questions
              */
             title?: string;
             /**
-             * @description Optional short description of the deck
+             * @description Optional short description of the deck. Use null to clear it
              * @example A collection of questions for frontend interviews
              */
-            description?: string;
+            description?: Record<string, never> | null;
             /**
              * @description Whether the deck is visible in the public catalog
-             * @default true
+             * @example true
+             */
+            isPublic?: boolean;
+            /**
+             * @description Whether the current user has this deck in favorites
+             * @example true
+             */
+            isFavorite?: boolean;
+        };
+        UpdateDeckDto: {
+            /**
+             * @description Deck title shown to users
+             * @example Frontend Interview Questions
+             */
+            title: string;
+            /**
+             * @description Short description of the deck
+             * @example A collection of questions for frontend interviews
+             */
+            description: string;
+            /**
+             * @description Whether the deck is visible in the public catalog
              * @example true
              */
             isPublic: boolean;
@@ -730,12 +717,12 @@ export interface components {
              *       "tagId2"
              *     ]
              */
-            tagIds?: string[];
+            tagIds: string[];
             /**
              * @description Public URL of the uploaded deck cover image
              * @example /uploads/deck-covers/frontend-interview.png
              */
-            coverImageUrl?: string;
+            coverImageUrl: string;
         };
         ReviewCardDto: {
             /**
@@ -1116,11 +1103,13 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
+                /** @description Business dataset scope for deck list */
+                scope?: "my" | "explore" | "favorites";
                 search?: string;
                 /** @description Filter by tag ids. Supports repeated query params: `?tagIds=tag-1&tagIds=tag-2` */
                 tagIds?: string[];
                 sortBy?: "last_updated" | "newest" | "oldest";
-                /** @description `public` returns public decks, `private` returns current user private decks, `all` returns all current user decks */
+                /** @description `all` keeps all decks in selected scope, `public` keeps only public decks, `private` keeps only private decks available to current user */
                 visibility?: "all" | "private" | "public";
             };
             header?: never;
@@ -1280,7 +1269,7 @@ export interface operations {
             };
         };
     };
-    toggleDeckVisibility: {
+    patchDeck: {
         parameters: {
             query?: never;
             header?: never;
@@ -1289,9 +1278,13 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchDeckDto"];
+            };
+        };
         responses: {
-            /** @description Deck visibility toggled successfully */
+            /** @description Deck updated successfully */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1299,46 +1292,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DeckSummaryDto"];
                 };
-            };
-        };
-    };
-    favoriteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Deck favorited */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    unfavoriteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Deck unfavorited */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

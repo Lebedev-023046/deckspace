@@ -5,10 +5,15 @@ import {
 	sleep,
 	withAsync,
 	withAsyncData,
+	withSearchParams,
 	withTransaction,
 	wrap,
 } from "@reatom/core";
-import type { SortByFilter, VisibilityFilter } from "../model/deck.model";
+import type {
+	ScopeFilter,
+	SortByFilter,
+	VisibilityFilter,
+} from "../model/deck.model";
 import type {
 	CreateDeckPayload,
 	UpdateDeckPayload,
@@ -23,6 +28,7 @@ interface Filters {
 }
 
 export const createDecksStore = (deckService: DeckService) => {
+	const scope = atom<ScopeFilter>("my").extend(withSearchParams("scope"));
 	const filters = atom<Filters>({
 		search: "",
 		tagIds: [],
@@ -31,17 +37,18 @@ export const createDecksStore = (deckService: DeckService) => {
 	});
 
 	const decksResource = computed(async () => {
-		const { search, sortBy, tagIds, visibility } = filters();
+		const { search, tagIds, visibility, sortBy } = filters();
 
 		if (search) {
 			await wrap(sleep(300));
 		}
 
 		const decks = await deckService.getDecks({
-			search,
-			sortBy,
+			scope: scope(),
 			tagIds,
 			visibility,
+			sortBy,
+			search,
 		});
 
 		return decks;
@@ -60,15 +67,12 @@ export const createDecksStore = (deckService: DeckService) => {
 		);
 	}).extend(withAsync());
 
+	const toggleFavorite = action(async (id: string) => {
+		await wrap(deckService.toggleFavorite(decksResource.data(), id));
+	}).extend(withAsync(), withTransaction());
+
 	const toggleDeckVisibility = action(async (id: string) => {
-		const updatedDeck = await wrap(
-			deckService.toggleDeckVisibility(decksResource.data(), id),
-		);
-		const deckToUpdate = decksResource.data().find((deck) => deck.id === id);
-
-		if (!deckToUpdate) return;
-
-		deckToUpdate.isPublic.set(updatedDeck.isPublic());
+		await wrap(deckService.toggleDeckVisibility(decksResource.data(), id));
 	}).extend(withAsync(), withTransaction());
 
 	const deleteDeck = action(async (id: string) => {
@@ -77,10 +81,12 @@ export const createDecksStore = (deckService: DeckService) => {
 	}).extend(withAsync());
 
 	return {
+		scope,
 		filters,
 		decksResource,
 		createDeck,
 		updateDeck,
+		toggleFavorite,
 		toggleDeckVisibility,
 		deleteDeck,
 	};

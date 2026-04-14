@@ -1,15 +1,18 @@
 export const ROUTES = {
 	MY_DESKS: {
-		title: "My Desks",
+		title: "My Deсks",
 		path: "/",
+		scope: "my",
 	},
 	EXPLORE_DECKS: {
 		title: "Explore",
-		path: "/explore",
+		path: "/",
+		scope: "explore",
 	},
 	FAVORITE_DECKS: {
 		title: "Favorites",
-		path: "/favorites",
+		path: "/",
+		scope: "favorites",
 	},
 	AUTH: {
 		title: "Auth",
@@ -38,3 +41,4 @@ export const getNavRoutes = () => Object.values(NAV_ROUTES);
 export const getUnauthNavRoutes = () => Object.values(UNAUTH_NAV_ROUTES);
 
 export type Route = (typeof ROUTES)[keyof typeof ROUTES];
+export type NavRoute = (typeof NAV_ROUTES)[number];
