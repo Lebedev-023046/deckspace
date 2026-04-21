@@ -22,7 +22,7 @@ export const DeckList = ({
 			renderItem={renderDeck}
 			emptyDataSlot={emptyDataSlot}
 			className={cn(
-				"container grid gap-6 md:grid-cols-2 xl:grid-cols-3",
+				"container grid gap-6 md:grid-cols-2 xl:grid-cols-3 mb-8",
 				className,
 			)}
 			{...props}

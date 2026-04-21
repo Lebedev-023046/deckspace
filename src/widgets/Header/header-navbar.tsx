@@ -7,11 +7,12 @@ export function HeaderNavbar({ routes }: { routes: NavRoute[] }) {
 
 	const [searchParams] = useSearchParams();
 	const currentScope = searchParams.get("scope");
+	const activeScope = currentScope ?? routes[0].scope;
 
 	return (
 		<nav className="flex gap-4">
 			{routes.map((route) => {
-				const isActive = currentScope === route.scope;
+				const isActive = activeScope === route.scope;
 				return (
 					<NavLink
 						key={route.scope}

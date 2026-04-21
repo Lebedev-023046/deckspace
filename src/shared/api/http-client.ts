@@ -12,6 +12,12 @@ export const httpClient = axios.create({
 	},
 });
 
+declare module "axios" {
+	interface AxiosRequestConfig {
+		skipAuthRefresh?: boolean;
+	}
+}
+
 httpClient.defaults.paramsSerializer = {
 	serialize: (params) => qs.stringify(params, { arrayFormat: "repeat" }),
 };

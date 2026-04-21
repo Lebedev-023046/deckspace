@@ -43,13 +43,15 @@ export const createDecksStore = (deckService: DeckService) => {
 			await wrap(sleep(300));
 		}
 
-		const decks = await deckService.getDecks({
-			scope: scope(),
-			tagIds,
-			visibility,
-			sortBy,
-			search,
-		});
+		const decks = await wrap(
+			deckService.getDecks({
+				scope: scope(),
+				tagIds,
+				visibility,
+				sortBy,
+				search,
+			}),
+		);
 
 		return decks;
 	}).extend(withAsyncData({ initState: [] }));

@@ -13,6 +13,7 @@ export class AuthApi implements AuthRepository {
 	): ApiResponse<AuthDTO> {
 		return httpClient.post("/auth/signup", requestConfig.params, {
 			withCredentials: true,
+			skipAuthRefresh: true,
 			...requestConfig.config,
 		});
 	}
@@ -20,6 +21,7 @@ export class AuthApi implements AuthRepository {
 	login(requestConfig: RequestConfig<LoginPayload>): ApiResponse<AuthDTO> {
 		return httpClient.post("/auth/signin", requestConfig.params, {
 			withCredentials: true,
+			skipAuthRefresh: true,
 			...requestConfig.config,
 		});
 	}
@@ -27,6 +29,7 @@ export class AuthApi implements AuthRepository {
 	refresh(requestConfig?: RequestConfig): ApiResponse<AuthDTO> {
 		return httpClient.post("/auth/refresh", undefined, {
 			withCredentials: true,
+			skipAuthRefresh: true,
 			...requestConfig?.config,
 		});
 	}
@@ -34,6 +37,7 @@ export class AuthApi implements AuthRepository {
 	logout(): Promise<void> {
 		return httpClient.post("/auth/logout", undefined, {
 			withCredentials: true,
+			skipAuthRefresh: true,
 		});
 	}
 }

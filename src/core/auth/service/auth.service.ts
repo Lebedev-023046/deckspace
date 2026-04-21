@@ -1,3 +1,4 @@
+import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
 import type { RequestConfig } from "@/shared/api/http-client";
 import { toastService } from "@/shared/service/toast.service";
 import type {
@@ -17,37 +18,33 @@ export class AuthService {
 	}
 
 	async register(requestConfig: RequestConfig<RegisterPayload>) {
-		try {
+		return withErrorHandling(async () => {
 			const { data } = await this.authApi.register(requestConfig);
 			this.setSession({ token: data.token, user: data.user });
-
 			toastService.showSuccess("Welcome!");
-		} catch (error) {
-			toastService.showError("An error occurred while registering");
-		}
+		});
 	}
 
 	async login(requestConfig: RequestConfig<LoginPayload>) {
-		try {
+		return withErrorHandling(async () => {
 			const { data } = await this.authApi.login(requestConfig);
 			this.setSession({ token: data.token, user: data.user });
 			toastService.showSuccess("Welcome back!");
-		} catch (error) {
-			toastService.showError("An error occurred while logging in");
-		}
+		});
 	}
 
 	async refresh(requestConfig?: RequestConfig) {
-		return await this.authApi.refresh(requestConfig);
+		return withErrorHandling(async () => {
+			const { data } = await this.authApi.refresh(requestConfig);
+			this.setSession({ token: data.token, user: data.user });
+		});
 	}
 
 	async logout() {
-		try {
+		return withErrorHandling(async () => {
 			await this.authApi.logout();
 			this.setSession({ token: null, user: null });
 			toastService.showSuccess("Logged out successfully");
-		} catch (error) {
-			toastService.showError("An error occurred while logging out");
-		}
+		});
 	}
 }

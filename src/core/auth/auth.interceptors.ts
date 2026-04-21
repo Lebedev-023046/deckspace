@@ -42,7 +42,11 @@ export const setupInterceptors = ({
 
 			const originalRequest = error.config as RetryableRequest;
 
-			if (error.response?.status !== 401 || originalRequest._retry) {
+			if (
+				error.response?.status !== 401 ||
+				originalRequest._retry ||
+				originalRequest.skipAuthRefresh
+			) {
 				return Promise.reject(error);
 			}
 
@@ -57,7 +61,7 @@ export const setupInterceptors = ({
 				setSession({ token, user });
 				return httpClient(originalRequest);
 			} catch {
-				logout();
+				await logout();
 				navigate(ROUTES.AUTH.SIGN_IN.path);
 				return Promise.reject(error);
 			} finally {

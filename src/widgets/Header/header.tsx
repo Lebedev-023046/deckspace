@@ -1,6 +1,5 @@
 import { ROUTES } from "@/shared/routes";
 import { Button } from "@/shared/ui/base-components/button";
-import { SearchBar } from "@/shared/ui/components/search-bar";
 import { Show } from "@/shared/ui/components/show";
 import { reatomComponent } from "@reatom/react";
 import { Link } from "react-router-dom";
@@ -31,7 +30,6 @@ export const Header = reatomComponent(() => {
 							</Button>
 						}
 					>
-						<SearchBar expandable />
 						<Button onClick={handleLogout} size="lg">
 							logout
 						</Button>
