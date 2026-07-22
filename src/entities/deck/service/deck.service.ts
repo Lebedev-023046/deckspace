@@ -1,7 +1,7 @@
 import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
 import { wrap } from "@reatom/core";
 import { DeckModel } from "../model/deck.model";
-import type { Deck } from "../model/deck.types";
+import type { Deck, DecksPage } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
 import { DeckApi } from "../repository/deck.api";
 import type {
@@ -16,7 +16,7 @@ export class DeckService {
 		this.deckRepository = deckRepository;
 	}
 
-	async getDecks(params: DecksQueryParams): Promise<Deck[]> {
+	async getDecks(params: DecksQueryParams): Promise<DecksPage> {
 		return withErrorHandling(async () => {
 			const { data } = await this.deckRepository.getDecks({
 				config: {
@@ -24,7 +24,10 @@ export class DeckService {
 				},
 			});
 
-			return DeckModel.fromManyDecksDTO(data.items);
+			return {
+				items: DeckModel.fromManyDecksDTO(data.items),
+				meta: data.meta,
+			};
 		});
 	}
 

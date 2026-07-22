@@ -20,7 +20,7 @@ export const Header = reatomComponent(function Header() {
 					<Link
 						to={{
 							pathname: myDesksPath,
-							search: `?scope=${myDesksScope}`,
+							search: `?scope=${myDesksScope}&page=1`,
 						}}
 					>
 						Deckspace

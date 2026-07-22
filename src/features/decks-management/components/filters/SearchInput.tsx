@@ -4,11 +4,11 @@ import { reatomComponent } from "@reatom/react";
 import { Search } from "lucide-react";
 
 export const SearchInput = reatomComponent(function SearchInput() {
-	const { filters } = useDecksStore();
+	const { filters, updateFilters } = useDecksStore();
 	return (
 		<Input
 			value={filters().search}
-			onChange={(e) => filters.set({ ...filters(), search: e.target.value })}
+				onChange={(event) => updateFilters({ search: event.target.value })}
 			placeholder="Search decks..."
 			leftIcon={<Search />}
 		/>

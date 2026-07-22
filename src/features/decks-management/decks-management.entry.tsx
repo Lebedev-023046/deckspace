@@ -12,6 +12,7 @@ import { reatomComponent } from "@reatom/react";
 import { generatePath } from "react-router-dom";
 import { FavoriteButton } from "./components/favorite-button/favorite.button";
 import { FilterSection } from "./components/filters/filter.section";
+import { DeckPagination } from "./components/pagination/deck-pagination";
 import { DecksManagementLayout } from "./decks-management.layout";
 import { CreateDeckModal } from "./form-dialogs/create-deck-form-dialog/dialog/create-deck.dialog";
 import { UpdateDeckModal } from "./form-dialogs/update-deck-form-dialog/dialog/update-deck.dialog";
@@ -67,7 +68,7 @@ export const DecksManagemenFeture = reatomComponent(function DecksManagemenFetur
 			}
 		>
 			<AsyncWrapper
-				data={decksResource.data()}
+				data={decksResource.data().items}
 				isLoading={!decksResource.ready()}
 				loadingSlot={<DeckListLoading />}
 				isError={!!decksResource.error()}
@@ -136,6 +137,7 @@ export const DecksManagemenFeture = reatomComponent(function DecksManagemenFetur
 					/>
 				)}
 			</AsyncWrapper>
+			<DeckPagination />
 		</DecksManagementLayout>
 	);
 });

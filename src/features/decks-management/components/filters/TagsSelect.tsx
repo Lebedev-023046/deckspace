@@ -5,7 +5,7 @@ import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 
 export const TagsSelect = reatomComponent(function TagsSelect() {
-	const { filters } = useDecksStore();
+	const { updateFilters } = useDecksStore();
 	const { tagsResource } = useDeckTagStore();
 
 	return (
@@ -15,10 +15,7 @@ export const TagsSelect = reatomComponent(function TagsSelect() {
 			isLoading={!tagsResource.ready()}
 			options={DeckTagModel.getTagsOptions(tagsResource.data())}
 			onChange={(selected) => {
-				filters.set({
-					...filters(),
-					tagIds: selected?.map((tag) => tag.value),
-				});
+				updateFilters({ tagIds: selected?.map((tag) => tag.value) });
 			}}
 		/>
 	);

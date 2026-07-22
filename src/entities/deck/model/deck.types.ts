@@ -19,3 +19,13 @@ export interface Deck {
 		canFavorite: boolean;
 	};
 }
+
+export interface DecksPage {
+	items: Deck[];
+	meta: {
+		total: number;
+		page: number;
+		limit: number;
+		lastPage: number;
+	};
+}

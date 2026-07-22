@@ -7,7 +7,7 @@ import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 
 export const VisibilitySelect = reatomComponent(function VisibilitySelect() {
-	const { filters } = useDecksStore();
+	const { filters, updateFilters } = useDecksStore();
 	const visibilityOptions = DeckModel.getVisibilityOptions();
 
 	const value = visibilityOptions.find(
@@ -18,8 +18,7 @@ export const VisibilitySelect = reatomComponent(function VisibilitySelect() {
 		<Select
 			value={value}
 			onChange={(selected) =>
-				filters.set({
-					...filters(),
+				updateFilters({
 					visibility: selected?.value as VisibilityFilter,
 				})
 			}

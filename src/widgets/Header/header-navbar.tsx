@@ -15,7 +15,7 @@ export function HeaderNavbar({ routes }: { routes: NavRoute[] }) {
 						key={route.scope}
 						to={{
 							pathname: route.path,
-							search: `?scope=${route.scope}`,
+							search: `?scope=${route.scope}&page=1`,
 						}}
 						className={isActive ? "text-white font-medium" : "text-gray-300"}
 					>
