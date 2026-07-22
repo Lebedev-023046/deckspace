@@ -7,7 +7,7 @@ import {
 
 interface FormProps<
 	TFieldsValue extends FieldValues = FieldValues,
-	TContext = any,
+	TContext = unknown,
 	TTransformedValues = TFieldsValue,
 > {
 	form: UseFormReturn<TFieldsValue, TContext, TTransformedValues>;
@@ -20,7 +20,7 @@ interface FormProps<
 
 export function Form<
 	TFieldsValues extends FieldValues = FieldValues,
-	TContext = any,
+	TContext = unknown,
 	TTransformedValues = TFieldsValues,
 >({
 	form,

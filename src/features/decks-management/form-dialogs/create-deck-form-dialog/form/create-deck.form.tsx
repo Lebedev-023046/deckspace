@@ -16,7 +16,7 @@ type Props = {
 	form: FormReturn<DeckFormSchema, DeckFormSchema>;
 };
 
-export const DeckForm = reatomComponent(({ form }: Props) => {
+export const DeckForm = reatomComponent(function DeckForm({ form }: Props) {
 	const { tagsResource } = useDeckTagStore();
 
 	return (

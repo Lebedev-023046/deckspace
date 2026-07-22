@@ -3,7 +3,7 @@ import { Input } from "@/shared/ui/base-components/input";
 import { reatomComponent } from "@reatom/react";
 import { Search } from "lucide-react";
 
-export const SearchInput = reatomComponent(() => {
+export const SearchInput = reatomComponent(function SearchInput() {
 	const { filters } = useDecksStore();
 	return (
 		<Input

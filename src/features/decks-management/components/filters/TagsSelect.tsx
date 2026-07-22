@@ -4,7 +4,7 @@ import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 
-export const TagsSelect = reatomComponent(() => {
+export const TagsSelect = reatomComponent(function TagsSelect() {
 	const { filters } = useDecksStore();
 	const { tagsResource } = useDeckTagStore();
 

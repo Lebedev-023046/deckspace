@@ -3,10 +3,6 @@ import type { DeckTag } from "../model/deck-tag.types";
 import type { DeckTagRepository } from "../repository/deck-tag-repository.types";
 import { DeckTagApi } from "../repository/deck-tag.api";
 
-export interface DeckTagService {
-	getAllDeckTags(): Promise<DeckTag[]>;
-}
-
 export class DeckTagService {
 	private readonly deckRepository: DeckTagRepository;
 	constructor(deckRepository: DeckTagRepository) {

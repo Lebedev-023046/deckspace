@@ -10,7 +10,7 @@ interface SearchBarProps {
 }
 
 export const SearchBar = reatomComponent(
-	({ expandable = false }: SearchBarProps) => {
+	function SearchBar({ expandable = false }: SearchBarProps) {
 		const { isOpen, inputRef, handleOpenChange } = useSearchBar({ expandable });
 
 		return (

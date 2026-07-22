@@ -1,4 +1,4 @@
-import type { ComponentProps, JSX, JSXElementConstructor } from "react";
+import type { ComponentProps, ElementType } from "react";
 import type { FieldValues, UseFormReturn } from "react-hook-form";
 
 export type FormReturn<
@@ -7,7 +7,7 @@ export type FormReturn<
 > = UseFormReturn<Inputs, unknown, Outputs>;
 
 export type FormUIProps<
-	Element extends keyof JSX.IntrinsicElements | JSXElementConstructor<any>,
+	Element extends ElementType,
 > = {
 	label?: string;
 	error?: string;

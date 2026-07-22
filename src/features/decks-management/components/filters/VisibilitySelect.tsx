@@ -6,7 +6,7 @@ import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 
-export const VisibilitySelect = reatomComponent(() => {
+export const VisibilitySelect = reatomComponent(function VisibilitySelect() {
 	const { filters } = useDecksStore();
 	const visibilityOptions = DeckModel.getVisibilityOptions();
 

@@ -3,7 +3,7 @@ import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { Select } from "@/shared/ui/components/select";
 import { reatomComponent } from "@reatom/react";
 
-export const SortBySelect = reatomComponent(() => {
+export const SortBySelect = reatomComponent(function SortBySelect() {
 	const { filters } = useDecksStore();
 	const sortOptions = DeckModel.getOrderOptions();
 

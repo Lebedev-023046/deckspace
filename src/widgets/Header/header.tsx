@@ -10,7 +10,7 @@ import { useHeaderFacade } from "./use-header-facade";
 const { path: authPath, title: authTitle } = ROUTES.AUTH.SIGN_IN;
 const { path: myDesksPath, scope: myDesksScope } = ROUTES.MY_DESKS;
 
-export const Header = reatomComponent(() => {
+export const Header = reatomComponent(function Header() {
 	const { isAuthenticated, handleLogout, getRoutes } = useHeaderFacade();
 
 	return (
