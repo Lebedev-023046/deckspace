@@ -2,11 +2,13 @@ import { useDecksStore } from "@/entities/deck/store/deck.provider";
 import { DeckCard } from "@/entities/deck/ui/card/deck-card";
 import { DeckList } from "@/entities/deck/ui/list/deck-list";
 import { DeckListLoading } from "@/entities/deck/ui/list/deck-list.loading";
+import { ROUTES } from "@/shared/routes";
 import { Button } from "@/shared/ui/base-components/button";
 import { AsyncWrapper } from "@/shared/ui/components/async-wrapper";
 import { ErrorAlert } from "@/shared/ui/components/errors/error-alert";
 import NiceModal from "@ebay/nice-modal-react";
 import { reatomComponent } from "@reatom/react";
+import { generatePath } from "react-router-dom";
 import { FavoriteButton } from "./components/favorite-button/favorite.button";
 import { FilterSection } from "./components/filters/filter.section";
 import { DecksManagementLayout } from "./decks-management.layout";
@@ -64,6 +66,7 @@ export const DecksManagemenFeture = reatomComponent(() => {
 						decks={decks}
 						renderDeck={(deck) => (
 							<DeckCard
+								to={generatePath(ROUTES.DECK.path, { id: deck.id })}
 								deckBGImage={deck.coverImageUrl}
 								title={deck.title}
 								description={deck.description}

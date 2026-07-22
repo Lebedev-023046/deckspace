@@ -14,6 +14,11 @@ export const ROUTES = {
 		path: "/",
 		scope: "favorites",
 	},
+	DECK: {
+		title: "Deck",
+		path: "/decks/:id",
+	},
+
 	AUTH: {
 		title: "Auth",
 		path: "/auth",

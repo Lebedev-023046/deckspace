@@ -4,6 +4,8 @@ import { Button } from "@/shared/ui/base-components/button";
 import { Typography } from "@/shared/ui/components/typography";
 import type { Atom } from "@reatom/core";
 import { reatomComponent } from "@reatom/react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface DeckCardProps {
 	deckBGImage?: string;
@@ -16,10 +18,12 @@ interface DeckCardProps {
 	onToggleVisibility?: () => void;
 	favoriteSlot?: React.ReactNode;
 	actions?: React.ReactNode;
+	to: string;
 }
 
 export const DeckCard = reatomComponent(
 	({
+		to,
 		deckBGImage,
 		title = "Frontend Interview Questions",
 		description = "",
@@ -46,6 +50,12 @@ export const DeckCard = reatomComponent(
 						<Typography as="h2" className="text-2xl">
 							{title}
 						</Typography>
+						<Link
+							to={to}
+							className="flex items-center gap-1 text-gray-400 hover:text-gray-200 transition duration-150"
+						>
+							Go to deck <ArrowRight size="16" />
+						</Link>
 					</div>
 
 					<Typography variant="description">{description}</Typography>

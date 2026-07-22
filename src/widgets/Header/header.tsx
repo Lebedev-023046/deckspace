@@ -7,7 +7,8 @@ import { HeaderLayout } from "./header-layout";
 import { HeaderNavbar } from "./header-navbar";
 import { useHeaderFacade } from "./use-header-facade";
 
-const { path, title } = ROUTES.AUTH.SIGN_IN;
+const { path: authPath, title: authTitle } = ROUTES.AUTH.SIGN_IN;
+const { path: myDesksPath, scope: myDesksScope } = ROUTES.MY_DESKS;
 
 export const Header = reatomComponent(() => {
 	const { isAuthenticated, handleLogout, getRoutes } = useHeaderFacade();
@@ -16,7 +17,14 @@ export const Header = reatomComponent(() => {
 		<HeaderLayout
 			logoSlot={
 				<h1 className="text-secondary text-2xl font-bold">
-					<Link to={ROUTES.MY_DESKS.path}>Deckspace</Link>
+					<Link
+						to={{
+							pathname: myDesksPath,
+							search: `?scope=${myDesksScope}`,
+						}}
+					>
+						Deckspace
+					</Link>
 				</h1>
 			}
 			navbarSlot={<HeaderNavbar routes={getRoutes()} />}
@@ -26,7 +34,7 @@ export const Header = reatomComponent(() => {
 						when={isAuthenticated}
 						fallback={
 							<Button asChild className="cursor-pointer" size="lg">
-								<Link to={path}>{title}</Link>
+								<Link to={authPath}>{authTitle}</Link>
 							</Button>
 						}
 					>
