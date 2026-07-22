@@ -5,11 +5,11 @@ import axios, {
 
 import qs from "qs";
 
+export const API_BASE_URL =
+	import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+
 export const httpClient = axios.create({
-	baseURL: "http://localhost:3000",
-	headers: {
-		"Content-Type": "application/json",
-	},
+	baseURL: API_BASE_URL,
 });
 
 declare module "axios" {

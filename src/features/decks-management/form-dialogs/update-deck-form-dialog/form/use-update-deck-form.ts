@@ -27,7 +27,12 @@ export const useUpdateDeckForm = ({ updateAction, deck }: Props) => {
 	});
 
 	const onSubmit = async (values: DeckFormSchema) => {
-		await updateAction({ ...values, id: deck.id });
+		await updateAction({
+			...values,
+			description: values.description ?? "",
+			tagIds: values.tagIds ?? [],
+			id: deck.id,
+		});
 		form.reset();
 		modal.remove();
 	};

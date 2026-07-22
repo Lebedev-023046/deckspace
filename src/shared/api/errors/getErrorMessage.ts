@@ -1,9 +1,24 @@
+import type { components } from "@/shared/dto/dtos";
 import axios, { AxiosError } from "axios";
 
-type ApiErrorResponse = {
-	message?: string;
+type ApiErrorResponse = Partial<components["schemas"]["ErrorResponseDto"]> & {
 	error?: string;
 	errors?: Record<string, string[]>;
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === "object" && value !== null;
+
+const getFirstFieldError = (details: unknown): string | undefined => {
+	if (!isRecord(details) || !isRecord(details.fieldErrors)) return undefined;
+
+	for (const value of Object.values(details.fieldErrors)) {
+		if (Array.isArray(value) && typeof value[0] === "string") {
+			return value[0];
+		}
+
+		if (typeof value === "string") return value;
+	}
 };
 
 export function getErrorMessage(error: unknown): string {
@@ -13,6 +28,8 @@ export function getErrorMessage(error: unknown): string {
 		if (axiosError.response) {
 			const data = axiosError.response.data;
 
+			const fieldError = getFirstFieldError(data?.details);
+			if (fieldError) return fieldError;
 			if (data?.message) return data.message;
 			if (data?.error) return data.error;
 

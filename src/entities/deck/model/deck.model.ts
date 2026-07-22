@@ -1,4 +1,5 @@
 import { atom, withRollback } from "@reatom/core";
+import { resolveApiAssetUrl } from "@/shared/api/resolve-api-asset-url";
 import type { DeckDTO } from "../repository/deck.types";
 import type { Deck } from "./deck.types";
 
@@ -17,15 +18,16 @@ export class DeckModel {
 			title: dto.title,
 			description: dto.description,
 			isPublic: atom(dto.isPublic).extend(withRollback()),
-			isFavorite: atom(false),
-			coverImageUrl: dto.coverImageUrl,
+			isFavorite: atom(dto.isFavorite).extend(withRollback()),
+			coverImageUrl: resolveApiAssetUrl(dto.coverImageUrl),
 			totalCards: dto.totalCards,
 			ownerId: dto.ownerId,
 			owner: dto.owner,
-			deckTags: dto.deckTags.map((tagInfo) => ({
-				id: tagInfo.tag.id,
-				name: tagInfo.tag.name,
-			})),
+			deckTags: dto.tags.map((tag) => ({
+					id: tag.id,
+					name: tag.name,
+				})),
+			permissions: dto.permissions,
 		};
 	}
 

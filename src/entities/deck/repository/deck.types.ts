@@ -12,4 +12,7 @@ export type PatchDeckPayload = components["schemas"]["PatchDeckDto"] & {
 	id: string;
 };
 
+export type FavoriteDeckResponse =
+	operations["addFavoriteDeck"]["responses"][200]["content"]["application/json"];
+
 export type DecksQueryParams = operations["getDecks"]["parameters"]["query"];

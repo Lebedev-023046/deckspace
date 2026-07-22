@@ -12,4 +12,10 @@ export interface Deck {
 	ownerId: string;
 	owner: { id: string; name: string };
 	deckTags: DeckTag[];
+	permissions: {
+		canEdit: boolean;
+		canDelete: boolean;
+		canPractice: boolean;
+		canFavorite: boolean;
+	};
 }

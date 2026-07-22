@@ -70,7 +70,11 @@ export const createDecksStore = (deckService: DeckService) => {
 	}).extend(withAsync());
 
 	const toggleFavorite = action(async (id: string) => {
-		await wrap(deckService.toggleFavorite(decksResource.data(), id));
+		const deck = await wrap(deckService.toggleFavorite(decksResource.data(), id));
+
+		if (scope() === "favorites" && !deck.isFavorite()) {
+			decksResource.data.set((prev) => prev.filter((item) => item.id !== id));
+		}
 	}).extend(withAsync(), withTransaction());
 
 	const toggleDeckVisibility = action(async (id: string) => {

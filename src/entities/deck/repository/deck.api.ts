@@ -9,6 +9,8 @@ import type {
 	CreateDeckPayload,
 	DeckDTO,
 	DecksQueryParams,
+	FavoriteDeckResponse,
+	PatchDeckPayload,
 	UpdateDeckPayload,
 } from "./deck.types";
 
@@ -21,10 +23,18 @@ export class DeckApi implements DeckRepository {
 		return httpClient.get(ENDPOINT, requestConfig?.config);
 	}
 
-	async getFavoriteDeckIds(
-		requestConfig?: RequestConfig<DecksQueryParams>,
-	): ApiResponse<string[]> {
-		return httpClient.get(`${ENDPOINT}/favorites/ids`, requestConfig?.config);
+	async addFavorite({
+		params,
+		config,
+	}: RequestConfig<{ id: string }>): ApiResponse<FavoriteDeckResponse> {
+		return httpClient.put(`${ENDPOINT}/${params.id}/favorite`, undefined, config);
+	}
+
+	async removeFavorite({
+		params,
+		config,
+	}: RequestConfig<{ id: string }>): ApiResponse<FavoriteDeckResponse> {
+		return httpClient.delete(`${ENDPOINT}/${params.id}/favorite`, config);
 	}
 
 	async createDeck({
@@ -46,14 +56,15 @@ export class DeckApi implements DeckRepository {
 	async patchDeck({
 		params,
 		config,
-	}: RequestConfig<{ id: string }>): ApiResponse<DeckDTO> {
+	}: RequestConfig<PatchDeckPayload>): ApiResponse<DeckDTO> {
 		const { id, ...rest } = params;
 		return httpClient.patch(`${ENDPOINT}/${id}`, rest, config);
 	}
 
 	async deleteDeck({
 		params,
-	}: RequestConfig<{ id: string }>): ApiResponse<{ id: string }> {
-		return httpClient.delete(`${ENDPOINT}/${params?.id}`);
+		config,
+	}: RequestConfig<{ id: string }>): ApiResponse<void> {
+		return httpClient.delete(`${ENDPOINT}/${params.id}`, config);
 	}
 }

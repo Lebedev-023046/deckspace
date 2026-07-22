@@ -1,5 +1,5 @@
 import { withErrorHandling } from "@/shared/api/errors/withErrorHandling";
-import { atom, withRollback, wrap } from "@reatom/core";
+import { wrap } from "@reatom/core";
 import { DeckModel } from "../model/deck.model";
 import type { Deck } from "../model/deck.types";
 import type { DeckRepository } from "../repository/deck-repository.types";
@@ -10,10 +10,6 @@ import type {
 	UpdateDeckPayload,
 } from "../repository/deck.types";
 
-export interface DeckService {
-	getDecks(params: DecksQueryParams): Promise<Deck[]>;
-}
-
 export class DeckService {
 	private readonly deckRepository: DeckRepository;
 	constructor(deckRepository: DeckRepository) {
@@ -22,33 +18,13 @@ export class DeckService {
 
 	async getDecks(params: DecksQueryParams): Promise<Deck[]> {
 		return withErrorHandling(async () => {
-			const [{ data: decksData }, { data: favoriteDeckIds }] =
-				await Promise.all([
-					this.deckRepository.getDecks({
-						config: {
-							params: {
-								...params,
-							},
-						},
-					}),
-					this.deckRepository.getFavoriteDeckIds(),
-				]);
-
-			return DeckModel.fromManyDecksDTO(decksData.items).map((deck) => {
-				return {
-					...deck,
-					isFavorite: atom(favoriteDeckIds.includes(deck.id)).extend(
-						withRollback(),
-					),
-				};
+			const { data } = await this.deckRepository.getDecks({
+				config: {
+					params,
+				},
 			});
-		});
-	}
 
-	async getFavoriteDeckIds(): Promise<string[]> {
-		return withErrorHandling(async () => {
-			const { data } = await this.deckRepository.getFavoriteDeckIds();
-			return data;
+			return DeckModel.fromManyDecksDTO(data.items);
 		});
 	}
 
@@ -76,18 +52,21 @@ export class DeckService {
 		});
 	}
 
-	async toggleFavorite(decks: Deck[], id: string): Promise<void> {
+	async toggleFavorite(decks: Deck[], id: string): Promise<Deck> {
+		const wasFavorite = decks.find((deck) => deck.id === id)?.isFavorite();
 		const target = DeckModel.toggleFavoriteStatus(decks, id);
 
 		return withErrorHandling(async () => {
-			await wrap(
-				this.deckRepository.patchDeck({
-					params: {
-						id,
-						isFavorite: target.isFavorite(),
-					},
-				}),
-			);
+			const request = wasFavorite
+				? this.deckRepository.removeFavorite({ params: { id } })
+				: this.deckRepository.addFavorite({ params: { id } });
+			const { data } = await wrap(request);
+
+			if (typeof data.isFavorite === "boolean") {
+				target.isFavorite.set(data.isFavorite);
+			}
+
+			return target;
 		});
 	}
 
@@ -108,15 +87,13 @@ export class DeckService {
 		});
 	}
 
-	async deleteDeck(id: string): Promise<{ id: string }> {
+	async deleteDeck(id: string): Promise<void> {
 		return withErrorHandling(async () => {
-			const { data } = await this.deckRepository.deleteDeck({
+			await this.deckRepository.deleteDeck({
 				params: {
 					id,
 				},
 			});
-
-			return data;
 		});
 	}
 }

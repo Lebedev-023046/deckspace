@@ -2,6 +2,7 @@ import type { DeckTag } from "@/entities/deck-tag/model/deck-tag.types";
 import { Badge } from "@/shared/ui/base-components/badge";
 import { Button } from "@/shared/ui/base-components/button";
 import { Typography } from "@/shared/ui/components/typography";
+import { Show } from "@/shared/ui/components/show";
 import type { Atom } from "@reatom/core";
 import { reatomComponent } from "@reatom/react";
 import { ArrowRight } from "lucide-react";
@@ -22,7 +23,7 @@ interface DeckCardProps {
 }
 
 export const DeckCard = reatomComponent(
-	({
+	function DeckCard({
 		to,
 		deckBGImage,
 		title = "Frontend Interview Questions",
@@ -33,7 +34,7 @@ export const DeckCard = reatomComponent(
 		onToggleVisibility,
 		favoriteSlot,
 		actions = null,
-	}: DeckCardProps) => {
+	}: DeckCardProps) {
 		return (
 			<div className="flex flex-col h-full gap-2 rounded-2xl overflow-hidden p-4 border bg-accent">
 				<div className=" relative w-full flex-[0_1_auto] overflow-hidden rounded-xl">
@@ -84,16 +85,20 @@ export const DeckCard = reatomComponent(
 						barClassName="bg-secondary"
 					/>
 				</div>*/}
-					<div className="flex justify-between gap-4 mt-auto">
-						<Typography variant="description">
-							Visibility Toggle:{" "}
-							<>
-								<Button variant="ghost" onClick={() => onToggleVisibility?.()}>
-									{isPublic() ? "Public" : "Private"}
+						<div className="flex justify-between items-center gap-4 mt-auto">
+							<Show
+								when={!!onToggleVisibility}
+								fallback={
+									<Typography variant="description">
+										{isPublic() ? "Public Deck" : "Private Deck"}
+									</Typography>
+								}
+							>
+								<Button variant="ghost" onClick={onToggleVisibility}>
+									Visibility: {isPublic() ? "Public" : "Private"}
 								</Button>
-							</>
-						</Typography>
-						<div>{actions}</div>
+							</Show>
+							<div>{actions}</div>
 					</div>
 				</div>
 			</div>

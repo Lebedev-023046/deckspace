@@ -7,6 +7,7 @@ import type {
 	CreateDeckPayload,
 	DeckDTO,
 	DecksQueryParams,
+	FavoriteDeckResponse,
 	PatchDeckPayload,
 	UpdateDeckPayload,
 } from "./deck.types";
@@ -15,21 +16,25 @@ export interface DeckRepository {
 	getDecks(
 		requestConfig?: RequestConfig<DecksQueryParams>,
 	): ApiResponseWithMeta<DeckDTO[]>;
-	getFavoriteDeckIds(requestConfig?: RequestConfig): ApiResponse<string[]>;
-	// getDeckById(requestConfig: RequestConfig<{ id: string }>): Promise<deckDTO>;
+	addFavorite(
+		requestConfig: RequestConfig<{ id: string }>,
+	): ApiResponse<FavoriteDeckResponse>;
+	removeFavorite(
+		requestConfig: RequestConfig<{ id: string }>,
+	): ApiResponse<FavoriteDeckResponse>;
 
 	createDeck(
-		requestConfig?: RequestConfig<CreateDeckPayload>,
+		requestConfig: RequestConfig<CreateDeckPayload>,
 	): ApiResponse<DeckDTO>;
 
 	patchDeck(
-		requestConfig?: RequestConfig<Partial<PatchDeckPayload>>,
+		requestConfig: RequestConfig<PatchDeckPayload>,
 	): ApiResponse<DeckDTO>;
 
 	updateDeck(
-		requestConfig?: RequestConfig<UpdateDeckPayload>,
+		requestConfig: RequestConfig<UpdateDeckPayload>,
 	): ApiResponse<DeckDTO>;
 	deleteDeck(
-		requestConfig?: RequestConfig<{ id: string }>,
-	): ApiResponse<{ id: string }>;
+		requestConfig: RequestConfig<{ id: string }>,
+	): ApiResponse<void>;
 }

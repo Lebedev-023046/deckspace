@@ -5,16 +5,20 @@ import { reatomComponent } from "@reatom/react";
 import { Star } from "lucide-react";
 
 export const FavoriteButton = reatomComponent(
-	({
+	function FavoriteButton({
 		action,
+		disabled,
 		isFavorite,
 	}: {
 		action?: () => void;
+		disabled?: boolean;
 		isFavorite: Atom<boolean>;
-	}) => {
+	}) {
 		return (
 			<Button
 				onClick={action}
+				disabled={disabled}
+				aria-label={isFavorite() ? "Remove from favorites" : "Add to favorites"}
 				variant="ghost"
 				className="h-10 w-10 rounded-xl bg-muted/30"
 			>
