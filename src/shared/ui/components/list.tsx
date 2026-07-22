@@ -1,5 +1,6 @@
 import { cn } from "@/shared/lib/utils";
 import type { ComponentProps } from "react";
+import { Show } from "./show";
 
 type ListProps<Data extends { id: number | string }> = ComponentProps<"ul"> & {
 	data: Data[];
@@ -15,13 +16,16 @@ export function List<Data extends { id: number | string }>({
 	className,
 	...props
 }: ListProps<Data>) {
-	if (data.length === 0) return emptyDataSlot ?? <div>You have no data</div>;
-
 	return (
-		<ul className={cn("list-none", className)} {...props}>
-			{data.map((item) => (
-				<li key={item.id}>{renderItem(item)}</li>
-			))}
-		</ul>
+		<Show
+			when={data.length > 0}
+			fallback={emptyDataSlot ?? <div>You have no data</div>}
+		>
+			<ul className={cn("list-none", className)} {...props}>
+				{data.map((item) => (
+					<li key={item.id}>{renderItem(item)}</li>
+				))}
+			</ul>
+		</Show>
 	);
 }

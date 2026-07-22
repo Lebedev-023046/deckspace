@@ -1,4 +1,5 @@
 import { Spinner } from "../base-components/spinner";
+import { Show } from "./show";
 
 interface AsyncWrapperProps<T> {
 	isLoading?: boolean;
@@ -17,11 +18,19 @@ export const AsyncWrapper = <T,>({
 	data,
 	children,
 }: AsyncWrapperProps<T>) => {
-	if (isLoading) return loadingSlot ?? <Spinner className="mx-auto mt-5" />;
-
-	if (isError) return errorSlot ?? <div>Something went wrong</div>;
-
-	if (data === undefined) return undefined;
-
-	return <>{children(data)}</>;
+	return (
+		<Show
+			when={!isLoading}
+			fallback={loadingSlot ?? <Spinner className="mx-auto mt-5" />}
+		>
+			<Show
+				when={!isError}
+				fallback={errorSlot ?? <div>Something went wrong</div>}
+			>
+				<Show when={data !== undefined} data={data} fallback={null}>
+					{(definedData) => children(definedData)}
+				</Show>
+			</Show>
+		</Show>
+	);
 };

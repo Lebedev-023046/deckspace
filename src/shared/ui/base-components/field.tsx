@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Label } from "@/shared/ui/base-components/label";
 import { Separator } from "@/shared/ui/base-components/separator";
+import { Show } from "@/shared/ui/components/show";
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
 	return (
@@ -159,14 +160,14 @@ function FieldSeparator({
 			{...props}
 		>
 			<Separator className="absolute inset-0 top-1/2" />
-			{children && (
+			<Show when={!!children} fallback={null}>
 				<span
 					className="relative mx-auto block w-fit bg-background px-2 text-muted-foreground"
 					data-slot="field-separator-content"
 				>
 					{children}
 				</span>
-			)}
+			</Show>
 		</div>
 	);
 }
@@ -198,27 +199,26 @@ function FieldError({
 
 		return (
 			<ul className="ml-4 flex list-disc flex-col gap-1">
-				{uniqueErrors.map(
-					(error, index) =>
-						error?.message && <li key={index}>{error.message}</li>,
-				)}
+				{uniqueErrors.map((error, index) => (
+					<Show key={index} when={!!error?.message} fallback={null}>
+						<li>{error?.message}</li>
+					</Show>
+				))}
 			</ul>
 		);
 	}, [children, errors]);
 
-	if (!content) {
-		return null;
-	}
-
 	return (
-		<div
-			role="alert"
-			data-slot="field-error"
-			className={cn("text-sm font-normal text-destructive", className)}
-			{...props}
-		>
-			{content}
-		</div>
+		<Show when={!!content} fallback={null}>
+			<div
+				role="alert"
+				data-slot="field-error"
+				className={cn("text-sm font-normal text-destructive", className)}
+				{...props}
+			>
+				{content}
+			</div>
+		</Show>
 	);
 }
 

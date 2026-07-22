@@ -11,6 +11,7 @@ import {
 } from "@/shared/ui/base-components/radio-group";
 import { coverThemes } from "./utils/themes";
 import type { CoverTheme } from "./utils/types";
+import { Show } from "../show";
 
 type TileSelectProps = {
 	value?: string;
@@ -34,7 +35,9 @@ export function TileSelect({
 	return (
 		<Field className={className}>
 			<FieldLabel>{label}</FieldLabel>
-			{description ? <FieldDescription>{description}</FieldDescription> : null}
+			<Show when={!!description} fallback={null}>
+				<FieldDescription>{description}</FieldDescription>
+			</Show>
 			<RadioGroup
 				className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 max-h-30 overflow-auto"
 				onValueChange={onValueChange}
@@ -75,7 +78,9 @@ export function TileSelect({
 					);
 				})}
 			</RadioGroup>
-			{error ? <FieldError>{error}</FieldError> : null}
+			<Show when={!!error} fallback={null}>
+				<FieldError>{error}</FieldError>
+			</Show>
 		</Field>
 	);
 }

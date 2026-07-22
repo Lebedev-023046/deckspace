@@ -1,4 +1,5 @@
 import { cn } from "@/shared/lib/utils";
+import { Show } from "@/shared/ui/components/show";
 import * as React from "react";
 
 interface InputProps extends React.ComponentProps<"input"> {
@@ -9,11 +10,11 @@ interface InputProps extends React.ComponentProps<"input"> {
 function Input({ className, type, leftIcon, rightIcon, ...props }: InputProps) {
 	return (
 		<div className="relative">
-			{leftIcon && (
+			<Show when={!!leftIcon} fallback={null}>
 				<div className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground">
 					{leftIcon}
 				</div>
-			)}
+			</Show>
 
 			<input
 				type={type}
@@ -34,11 +35,11 @@ function Input({ className, type, leftIcon, rightIcon, ...props }: InputProps) {
 				)}
 				{...props}
 			/>
-			{rightIcon && (
+			<Show when={!!rightIcon} fallback={null}>
 				<div className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
 					{rightIcon}
 				</div>
-			)}
+			</Show>
 		</div>
 	);
 }

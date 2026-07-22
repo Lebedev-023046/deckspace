@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/base-components/button";
+import { Show } from "@/shared/ui/components/show";
 import { XIcon } from "lucide-react";
 
 function Dialog({
@@ -65,7 +66,7 @@ function DialogContent({
 				{...props}
 			>
 				{children}
-				{showCloseButton && (
+				<Show when={showCloseButton} fallback={null}>
 					<DialogPrimitive.Close data-slot="dialog-close" asChild>
 						<Button
 							variant="ghost"
@@ -76,7 +77,7 @@ function DialogContent({
 							<span className="sr-only">Close</span>
 						</Button>
 					</DialogPrimitive.Close>
-				)}
+				</Show>
 			</DialogPrimitive.Content>
 		</DialogPortal>
 	);
@@ -110,11 +111,11 @@ function DialogFooter({
 			{...props}
 		>
 			{children}
-			{showCloseButton && (
+			<Show when={showCloseButton} fallback={null}>
 				<DialogPrimitive.Close asChild>
 					<Button variant="outline">Close</Button>
 				</DialogPrimitive.Close>
-			)}
+			</Show>
 		</div>
 	);
 }

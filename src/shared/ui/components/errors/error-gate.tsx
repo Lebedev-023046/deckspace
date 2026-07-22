@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { Show } from "../show";
 
 type ErrorGateProps = {
 	isError: boolean;
@@ -7,15 +8,19 @@ type ErrorGateProps = {
 };
 
 export function ErrorGate({ isError, errorSlot, children }: ErrorGateProps) {
-	if (isError) {
-		return (
-			<>
-				{errorSlot ?? (
-					<div className="text-sm text-red-600">Произошла ошибка</div>
-				)}
-			</>
-		);
-	}
-
-	return children;
+	return (
+		<Show
+			when={!isError}
+			fallback={
+				<Show
+					when={!!errorSlot}
+					fallback={<div className="text-sm text-red-600">Произошла ошибка</div>}
+				>
+					{errorSlot}
+				</Show>
+			}
+		>
+			{children}
+		</Show>
+	);
 }

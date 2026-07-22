@@ -40,7 +40,7 @@ export const Dialog = ({
 
 				{children}
 
-				<Show when={!!onOk}>
+				<Show when={!!onOk} fallback={null}>
 					<DialogFooter>
 						<Button variant="outline" onClick={onCancel}>
 							Cancel

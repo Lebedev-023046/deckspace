@@ -6,6 +6,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "../../base-components/card";
+import { Show } from "../show";
 
 type ErrorScreenProps = {
 	title?: string;
@@ -36,16 +37,18 @@ export const ErrorPageElement = ({
 					{description}
 				</CardContent>
 
-				{(onRetry || onGoHome) && (
+				<Show when={!!(onRetry || onGoHome)} fallback={null}>
 					<CardFooter className="flex justify-center gap-2">
-						{onRetry && <Button onClick={onRetry}>Повторить</Button>}
-						{onGoHome && (
+						<Show when={!!onRetry} fallback={null}>
+							<Button onClick={onRetry}>Повторить</Button>
+						</Show>
+						<Show when={!!onGoHome} fallback={null}>
 							<Button variant="outline" onClick={onGoHome}>
 								На главную
 							</Button>
-						)}
+						</Show>
 					</CardFooter>
-				)}
+				</Show>
 			</Card>
 		</div>
 	);
